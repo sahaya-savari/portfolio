@@ -1,105 +1,139 @@
-# Sahaya Savari F — AI/ML & Full Stack Portfolio
+# Sahaya Savari F | AI/ML and Full Stack Portfolio
 
-Production-grade personal portfolio and interactive engineering showcase of **Sahaya Savari F** (M.Sc. Artificial Intelligence @ SJC, Digital Marketing Intern @ HodoLabs, 2x Hackathon Champion).
+Personal portfolio and engineering showcase of **Sahaya Savari F**, an M.Sc. Artificial Intelligence student at St. Joseph's College (Autonomous), Tiruchirappalli, and a Digital Marketing Intern at HodoLabs.
 
-🌐 **Live URL**: [https://sahayasavari-portfolio.web.app](https://sahayasavari-portfolio.web.app)  
-📄 **Repository**: [https://github.com/XION-DEVIL/portfolio](https://github.com/XION-DEVIL/portfolio)
+**Website:** https://sahayasavari.dev  
+**Source code:** https://github.com/sahaya-savari/portfolio  
+**Firebase hosting URL:** https://sahaya-savari-portfolio.web.app
 
----
+## Overview
 
-## 🚀 Key Highlights & Architecture
+This portfolio presents AI/ML work, full-stack projects, education, experience, certifications, technical writing, and an interactive AI assistant. The interface combines responsive layouts with motion and 3D elements.
 
-- **Clean URL Routing**: Powered by **TanStack Router** with full SSR/prerendering support across `/`, `/about`, `/skills`, `/certifications`, `/contact`, `/experience`, `/projects`, `/blog`, `/resume`, and `/ai`.
-- **Verified LinkedIn Grounding**: 100% verified alignment with official LinkedIn credentials, honors, education, and internship history.
-- **Production AI Assistant (`/ai`)**: In-browser dual-mode AI interface (Interactive Chat & Developer CLI) with natural language intent recognition, rich Markdown rendering, and direct resource links.
-- **Micro-Interactions & Visual Polish**: Magic UI `Text3DFlip` spring-physics hero typography, subtle `DotPattern` ambient background, and device-aware 3D badge interactions.
-- **Zero-Latency Navigation**: Intelligent background prefetching via `requestIdleCallback` (`initLazyPreload`) eliminating scroll pop-in delays.
-- **Performance & Accessibility**: Built with sub-second TTI, zero layout shift (CLS 0), WCAG AA contrast compliance, and full keyboard focus management.
+### Features
 
----
+- React-based responsive portfolio with TanStack Router navigation
+- Dedicated AI assistant at `/ai` with chat and developer-oriented interfaces
+- Project showcase, resume, experience, certifications, and blog sections
+- UI animations using Framer Motion, Magic UI components, and Three.js
+- SEO support through canonical metadata, structured data, robots directives, and a sitemap
+- Asset loading and navigation prefetch optimizations
+- Automated testing and static production builds
 
-## 🛠 Tech Stack
+## Technology Stack
 
-- **Framework**: React 19, TanStack Router, Vite 8, TypeScript 5
-- **Styling**: Tailwind CSS v4, Lucide Icons, Plus Jakarta Sans, JetBrains Mono
-- **Motion & 3D**: Framer Motion, Three.js (desktop-only hardware acceleration)
-- **State & Data**: TanStack React Query, LocalStorage / IndexedDB persistence
-- **Testing & Quality**: Vitest (16 unit tests passing), ESLint, Prettier, TypeScript strict mode
-- **Deployment**: Firebase Hosting (Static Edge SPA) & Cloudflare Worker API proxy
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript 5, Vite 8 |
+| Routing | TanStack Router, TanStack Start dependencies |
+| Styling | Tailwind CSS 4, Radix UI, Lucide Icons |
+| Animation | Framer Motion, Three.js, GSAP |
+| Data | TanStack React Query, browser storage |
+| Quality | Vitest, ESLint, Prettier, TypeScript |
+| Deployment | Firebase Hosting, GitHub Pages and GitLab Pages configurations |
 
----
+## Portfolio Routes
 
-## 💻 Local Development
+| Route | Purpose |
+| --- | --- |
+| `/` | Homepage |
+| `/about` | Background and education |
+| `/skills` | Technical skills |
+| `/projects` | Featured engineering projects |
+| `/experience` | Professional experience |
+| `/certifications` | Courses and credentials |
+| `/blog` | Articles and updates |
+| `/resume` | Resume |
+| `/contact` | Contact details |
+| `/ai` | Interactive portfolio assistant |
 
-### Prerequisites
+## Featured Work
 
-- Node.js >= 20.x
-- npm >= 10.x
+- **PrepMind AI:** AI-assisted interview preparation platform.
+- **Daily Spark:** Habit and productivity application across web and app platforms.
+- **SLI Vault:** Flutter-based Android application.
+- **NelSync AI:** Smart paddy procurement optimization project, overall champion at AIxcelerate 2026.
+- **NeuraGenZers:** Campus platform and attendance planning project, fifth place at VibeCraft 2026.
 
-### Quick Start
+## Education and Experience
+
+**M.Sc. Artificial Intelligence**  
+St. Joseph's College (Autonomous), Tiruchirappalli
+
+**B.Sc. Data Science**  
+Thiagarajar College, Madurai
+
+**Digital Marketing Intern, HodoLabs**  
+Work involving SEO research, website performance analysis, technical audits, and digital marketing activities.
+
+## Local Development
+
+### Requirements
+
+- Node.js 20 or later
+- npm 10 or later
+
+### Setup
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/XION-DEVIL/portfolio.git
+git clone https://github.com/sahaya-savari/portfolio.git
 cd portfolio
-
-# 2. Install dependencies
 npm install
-
-# 3. Start local development server
 npm run dev
 ```
 
-Visit `http://localhost:5173` in your browser.
+Vite typically serves the development site at `http://localhost:5173`. Use the URL printed in your terminal.
 
----
-
-## 🧪 Testing & Verification
+### Available Commands
 
 ```bash
-# Run automated Vitest suite
-npm test
-
-# Run TypeScript typecheck
-npm run typecheck
-
-# Run ESLint validation
-npm run lint
-
-# Format code with Prettier
-npm run format
-
-# Production build & prerender
-npm run build
+npm test            # Run Vitest tests
+npm run typecheck   # Check TypeScript
+npm run lint        # Run ESLint
+npm run format      # Format with Prettier
+npm run build       # Create production build
+npm run preview     # Preview production build
 ```
 
----
+## Project Layout
 
-## 📁 Routes & Directory Structure
-
-```
+```text
 src/
-├── components/          # Reusable UI components, Magic UI, and simulators
-│   ├── magicui/         # Text3DFlip, DotPattern, RainbowButton, etc.
-│   └── ui/              # Radix UI primitives & styled widgets
-├── layouts/             # RootLayout with persistent desktop navbar & mobile dock
-├── pages/               # Top-level route pages (About, Skills, Contact, AI, etc.)
-├── routes/              # TanStack Router file-based route definitions
-├── sections/            # Core home-stream sections (Hero, Experience, Certs, etc.)
-├── lib/                 # AI service, knowledge engine, error telemetry, and utilities
-└── test/                # Automated Vitest test suites
+├── components/
+│   ├── magicui/
+│   └── ui/
+├── layouts/
+├── pages/
+├── routes/
+├── sections/
+├── lib/
+└── test/
 ```
 
----
+## Hosting and Backups
 
-## 🌐 Deployments & Backups
+The official public address is **https://sahayasavari.dev**. Firebase Hosting is configured to serve the production client build from `dist/client`.
 
-- **Primary Production**: [https://sahaya-savari-portfolio.web.app](https://sahaya-savari-portfolio.web.app) (Firebase Hosting)
-- **GitHub Pages**: Automated via `.github/workflows/deploy-pages.yml`
-- **GitLab Pages Backup**: Automated via `.gitlab-ci.yml` (builds with Bun, publishes to `https://<namespace>.gitlab.io/<project>`)
+- **Primary source repository:** https://github.com/sahaya-savari/portfolio
+- **Firebase hosting:** https://sahaya-savari-portfolio.web.app
+- **GitHub Pages:** Deployment configuration in `.github/workflows/deploy-pages.yml`
+- **GitLab Pages:** Backup deployment configuration in `.gitlab-ci.yml`
 
----
+Deployment configurations do not by themselves confirm that a mirror is synchronized or that every hosting endpoint is currently live.
 
-## 📜 Detailed Change History
+## Quality and Performance
 
-For historical release notes and documentation, see [docs/portfolio/CHANGELOG.md](./docs/portfolio/CHANGELOG.md).
+The project includes automated test, lint, typecheck, and build commands. Performance and accessibility should be assessed against current production builds. Historical Lighthouse scores and test counts are not presented as current guarantees.
+
+## Documentation
+
+See [the portfolio changelog](docs/portfolio/CHANGELOG.md) for release history and technical changes.
+
+## Contact
+
+- **Website:** https://sahayasavari.dev
+- **GitHub:** https://github.com/sahaya-savari
+- **Projects:** https://sahayasavari.dev/projects
+- **Resume:** https://sahayasavari.dev/resume
+
+Maintained by **Sahaya Savari F**.
