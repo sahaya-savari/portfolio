@@ -560,7 +560,7 @@ export default function RootLayout() {
         {/* Floating Social Sidebar (Desktop - Reference Image 3) */}
         <aside
           aria-label="Social and engineering channels"
-          className="fixed left-4 lg:left-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-3 liquid-glass px-2.5 py-4 rounded-full border border-white/15 shadow-2xl backdrop-blur-xl transition-all"
+          className="fixed left-4 lg:left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3 liquid-glass px-2.5 py-4 rounded-full border border-white/15 shadow-2xl backdrop-blur-xl transition-all"
         >
           <a
             href="https://github.com/sahaya-savari"

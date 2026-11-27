@@ -42,33 +42,33 @@ export default function SkillsPage() {
         schema={skillsSchema}
       />
       <div className="pt-28 pb-16 px-4 md:px-6 max-w-screen-xl mx-auto min-h-screen">
-        <div className="flex items-center justify-between gap-4 mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors font-body text-sm"
+            className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors font-body text-sm shrink-0 whitespace-nowrap"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 text-xs font-body text-white/80 hover:text-white hover:border-white/40 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 text-xs font-body text-white/80 hover:text-white hover:border-white/40 transition-colors whitespace-nowrap"
             >
               <FolderGit2 className="w-3.5 h-3.5" />
               Projects
             </Link>
             <Link
               to="/resume"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 text-xs font-body text-white/80 hover:text-white hover:border-white/40 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 text-xs font-body text-white/80 hover:text-white hover:border-white/40 transition-colors whitespace-nowrap"
             >
               <FileText className="w-3.5 h-3.5" />
               Resume
             </Link>
             <Link
               to="/recruiter"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-body text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-body text-white transition-colors whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 text-purple-400" />
               Recruiter Mode
