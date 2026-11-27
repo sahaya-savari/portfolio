@@ -3,17 +3,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { getPortfolioSystemPrompt } from "../src/lib/aiContext";
 
-function getGroqKey(): string {
-  if (process.env.GROQ_API_KEY) return process.env.GROQ_API_KEY;
-  try {
-    const envPath = path.resolve(process.cwd(), ".env.local");
-    if (fs.existsSync(envPath)) {
-      const content = fs.readFileSync(envPath, "utf-8");
-      const match = content.match(/GROQ_API_KEY\s*=\s*([^\r\n#]+)/);
-      if (match) return match[1].trim();
+function readEnvVar(name: string): string {
+  if (process.env[name]) return process.env[name]!;
+  for (const filename of [".env.local", ".env"]) {
+    try {
+      const envPath = path.resolve(process.cwd(), filename);
+      if (fs.existsSync(envPath)) {
+        const content = fs.readFileSync(envPath, "utf-8");
+        const match = content.match(new RegExp(`^\\s*${name}\\s*=\\s*([^\\r\\n#]+)`, "m"));
+        if (match) {
+          const val = match[1].trim().replace(/^["']|["']$/g, "");
+          if (val && !val.includes("your_groq_api_key_here")) return val;
+        }
+      }
+    } catch {
+      // Ignore error
     }
-  } catch {
-    // Ignore error
   }
   return "";
 }
@@ -31,7 +36,7 @@ export function apiChatPlugin(): Plugin {
 
           req.on("end", async () => {
             try {
-              const apiKey = getGroqKey();
+              const apiKey = readEnvVar("GROQ_API_KEY");
               if (!apiKey) {
                 res.statusCode = 503;
                 res.setHeader("Content-Type", "application/json");
@@ -39,6 +44,7 @@ export function apiChatPlugin(): Plugin {
                 return;
               }
 
+              const model = readEnvVar("GROQ_MODEL") || "qwen/qwen3.8-27b";
               const data = JSON.parse(body || "{}");
               const userMessages = Array.isArray(data.messages) ? data.messages : [];
               const systemPrompt = getPortfolioSystemPrompt();
@@ -50,7 +56,7 @@ export function apiChatPlugin(): Plugin {
                   "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                  model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+                  model,
                   messages: [
                     { role: "system", content: systemPrompt },
                     ...userMessages.slice(-6).map((m: { role: string; content: string }) => ({
@@ -58,8 +64,8 @@ export function apiChatPlugin(): Plugin {
                       content: m.content,
                     })),
                   ],
-                  temperature: 0.6,
-                  max_tokens: 450,
+                  temperature: 0.4,
+                  max_tokens: 650,
                   stream: true,
                 }),
               });

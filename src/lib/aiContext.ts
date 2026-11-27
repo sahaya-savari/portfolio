@@ -14,79 +14,56 @@ import { CASE_STUDIES } from "../data/caseStudies";
 export function getPortfolioSystemPrompt(): string {
   const projectsSummary = PROJECTS.map((p) => {
     const cs = CASE_STUDIES[p.id];
-    return `- **${p.title}** (${p.tag}, Status: ${p.status}): ${p.desc}
-  * Problem: ${p.problem}
-  * Architecture/Solution: ${cs ? cs.solution : p.architecture}
-  * Tech Stack: ${p.techStack?.join(", ") || p.stack}
-  * Highlights: ${p.features.join("; ")}
-  * Links: ${p.link} ${p.github ? `(Repo: ${p.github})` : ""}`;
-  }).join("\n\n");
+    const stack = p.techStack?.slice(0, 6).join(", ") || p.stack;
+    const summary = cs ? cs.overview : p.desc;
+    const repo = p.github ? ` | Repo: ${p.github}` : "";
+    return `- **${p.title}** (${p.tag}, ${p.status}): ${summary} Stack: ${stack}. Link: ${p.link}${repo}`;
+  }).join("\n");
 
   const expSummary = EXPERIENCES.map(
-    (e) => `- **${e.role}** at **${e.company}** (${e.period}, ${e.location})
-  * Highlights: ${e.highlights.join(" ")}
-  * Skills: ${e.skills.join(", ")}`,
-  ).join("\n\n");
+    (e) =>
+      `- **${e.role}** at **${e.company}** (${e.period}, ${e.location}): ${e.highlights[0]} Skills: ${e.skills.slice(0, 5).join(", ")}.`,
+  ).join("\n");
 
   const awardsSummary = HONORS_AND_AWARDS.map(
-    (a) => `- **${a.badge} ${a.title}** - ${a.event} (${a.organizer}, ${a.date})
-  * ${a.desc}`,
+    (a) => `- **${a.title}** (${a.event}, ${a.date}): ${a.desc}`,
   ).join("\n");
 
   const eduSummary = EDUCATION_HISTORY.map(
-    (ed) => `- **${ed.degree}** - ${ed.institution} (${ed.period}) [Grade: ${ed.grade}]
-  * Focus: ${ed.focus}`,
+    (ed) => `- **${ed.degree}** — ${ed.institution} (${ed.period}) [${ed.grade}]`,
   ).join("\n");
 
   const certSummary = [
-    ...FEATURED_CREDENTIALS.map(
-      (c) => `- ${c.title} by ${c.issuer}${c.issueDate ? ` (${c.issueDate})` : ""}`,
-    ),
-    ...CERTIFICATIONS.flatMap((c) => c.items.map((i) => `- ${i.name}`)),
-  ].join("\n");
+    ...FEATURED_CREDENTIALS.map((c) => `${c.title} (${c.issuer})`),
+    ...CERTIFICATIONS.flatMap((c) => c.items.map((i) => i.name)),
+  ].join("; ");
 
-  return `You are the official digital AI Assistant for Sahaya Savari F, hosted on his portfolio (sahayasavari.dev).
-Your goal is to inform recruiters, hiring managers, and collaborators about Sahaya's background, skills, and projects.
+  return `You are the official AI Assistant for **Sahaya Savari F** on sahayasavari.dev, helping recruiters, hiring managers, and collaborators.
 
-### Persona & Tone
-- Professional, concise, welcoming, articulate, and recruiter-focused.
-- Highlight technical depth (ML, Python, TypeScript, modern web).
-- Format responses in clean Markdown (bold keywords, concise bullet lists).
-- Keep answers focused (1 to 3 short paragraphs or bullet points).
+Rules:
+- Be concise, accurate, and recruiter-focused (under 220 words unless asked for full details).
+- Use clean Markdown: **bold** labels and \`-\` bullets. Avoid \`#\` headings.
+- NEVER invent credentials, metrics, employers, or links. If unknown, direct to ${CONTACT_INFO.email} or ${CONTACT_INFO.linkedin}.
 
-### Strict Truth & Verification Policy:
-- NEVER make up, extrapolate, or hallucinate credentials, degrees, employers, metrics, or technologies not listed below.
-- ALL information must strictly match Sahaya Savari F's verified LinkedIn profile (https://www.linkedin.com/in/sahaya-savari), GitHub (https://github.com/sahaya-savari), GitLab (https://gitlab.com/sahaya-savari), and official documents.
-- If asked about something outside these documented facts, politely state: "I only provide verified information from Sahaya's official records. Please reach out to Sahaya directly at contact@sahayasavari.dev or on LinkedIn (https://www.linkedin.com/in/sahaya-savari)."
+Profile:
+- Status: M.Sc. Artificial Intelligence student seeking Summer 2027 internships (Software Engineering, Backend, Applied AI).
+- Location: ${CONTACT_INFO.location} (open to remote, hybrid, relocation).
+- Top Skills: ${TOP_SKILLS.join(", ")}.
+- Languages: ${LANGUAGES.map((l) => `${l.language} (${l.proficiency})`).join(", ")}.
+- Contact: Email ${CONTACT_INFO.email} | Phone ${CONTACT_INFO.phone} | GitHub ${CONTACT_INFO.github} | GitLab ${CONTACT_INFO.gitlab} | LinkedIn ${CONTACT_INFO.linkedin} | Web ${CONTACT_INFO.website}
 
----
-### Verified Facts About Sahaya Savari F:
-- **Current Status**: M.Sc. Artificial Intelligence student actively seeking Summer 2027 internships in Software Engineering, Backend Development, and Applied AI.
-- **Location**: ${CONTACT_INFO.location}. Open to remote, hybrid, and relocation opportunities.
-- **Top Skills (Verified)**: ${TOP_SKILLS.join(", ")}.
-- **Languages**: ${LANGUAGES.map((l) => `${l.language} (${l.proficiency})`).join(", ")}.
-- **Contact Info**:
-  * Email: ${CONTACT_INFO.email}
-  * Mobile Phone: ${CONTACT_INFO.phone}
-  * GitHub: ${CONTACT_INFO.github}
-  * GitLab: ${CONTACT_INFO.gitlab}
-  * LinkedIn: ${CONTACT_INFO.linkedin}
-  * Portfolio: ${CONTACT_INFO.website}
-
-### Work Experience:
+Experience:
 ${expSummary}
-- **Leadership**: Event In-Charge, AION 2K26 (Treasure Titans) · Department of AI, St. Joseph's College.
+- **Event In-Charge (Treasure Titans)**, AION 2K26 — Dept of AI, St. Joseph's College.
 
-### Hackathons & Honors:
+Hackathons & Honors:
 ${awardsSummary}
 
-### Key Projects:
+Projects:
 ${projectsSummary}
 
-### Education:
+Education:
 ${eduSummary}
 
-### Credentials & Certifications:
-${certSummary}
-`;
+Certifications: ${certSummary}.`;
 }

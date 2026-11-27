@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { Fragment, useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "@/lib/router-compat";
 import {
   ArrowLeft,
@@ -23,7 +23,7 @@ type Message = {
 };
 
 function renderInlineTokens(text: string, isAi: boolean) {
-  const parts = text.split(/(\*\*.*?\*\*|`[^`]+`|\[.*?\]\(.*?\))/g);
+  const parts = text.split(/(\*\*.*?\*\*|`[^`]+`|\[.*?\]\(.*?\)|https?:\/\/[^\s)]+)/g);
   return parts.map((part, pIdx) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
@@ -60,6 +60,25 @@ function renderInlineTokens(text: string, isAi: boolean) {
         </a>
       );
     }
+    if (/^https?:\/\/[^\s)]+$/.test(part)) {
+      const cleanUrl = part.replace(/[.,;!?]+$/, "");
+      const trailing = part.slice(cleanUrl.length);
+      return (
+        <Fragment key={pIdx}>
+          <a
+            href={cleanUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`underline font-semibold hover:opacity-80 transition-opacity break-all ${
+              isAi ? "text-blue-800" : "text-blue-300"
+            }`}
+          >
+            {cleanUrl}
+          </a>
+          {trailing}
+        </Fragment>
+      );
+    }
     return part;
   });
 }
@@ -72,6 +91,18 @@ function FormattedMessage({ text, isAi }: { text: string; isAi: boolean }) {
         const trimmed = line.trim();
         if (!trimmed) return <div key={lIdx} className="h-1" />;
 
+        const headingMatch = trimmed.match(/^#{1,3}\s+(.*)$/);
+        if (headingMatch) {
+          return (
+            <p
+              key={lIdx}
+              className={`font-bold pt-1 leading-snug ${isAi ? "text-black" : "text-white"}`}
+            >
+              {renderInlineTokens(headingMatch[1], isAi)}
+            </p>
+          );
+        }
+
         const bulletMatch = trimmed.match(/^(?:[-*•])\s+(.*)$/);
         if (bulletMatch) {
           return (
@@ -80,6 +111,16 @@ function FormattedMessage({ text, isAi }: { text: string; isAi: boolean }) {
                 •
               </span>
               <span className="min-w-0">{renderInlineTokens(bulletMatch[1], isAi)}</span>
+            </div>
+          );
+        }
+
+        const numberedMatch = trimmed.match(/^(\d+\.)\s+(.*)$/);
+        if (numberedMatch) {
+          return (
+            <div key={lIdx} className="flex items-start gap-2 pl-1 leading-relaxed">
+              <span className="select-none shrink-0 font-semibold">{numberedMatch[1]}</span>
+              <span className="min-w-0">{renderInlineTokens(numberedMatch[2], isAi)}</span>
             </div>
           );
         }

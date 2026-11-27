@@ -119,8 +119,8 @@ export default {
               content: m.content,
             })),
           ],
-          temperature: 0.6,
-          max_tokens: 450,
+          temperature: 0.4,
+          max_tokens: 650,
           stream: true,
         }),
       });
