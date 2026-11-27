@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { CERTIFICATIONS, FEATURED_CREDENTIALS, FeaturedCredential } from "../data";
 import SectionBadge from "../components/ui/SectionBadge";
+import SectionTechTitle from "../components/reactbits/SectionTechTitle";
 import { lockScroll, unlockScroll } from "../utils/scrollLock";
 
 // Resolve string icon identifiers from data.ts to actual components
@@ -53,9 +54,7 @@ const CertificationsSection = memo(() => {
       <div className="max-w-screen-xl mx-auto">
         <div className="mb-12 text-center">
           <SectionBadge>Learning Journey</SectionBadge>
-          <h2 className="text-fluid-section-heading font-heading font-bold text-white tracking-tight leading-[0.9]">
-            Certificates &amp; Courses
-          </h2>
+          <SectionTechTitle lines={["Certificates & Courses"]} align="center" className="mb-0" />
           <p className="text-white/50 font-body font-light mt-6 max-w-xl mx-auto">
             Focused on building practical, project-ready skills in Artificial Intelligence, Machine
             Learning, Python development, data analytics, and software development.

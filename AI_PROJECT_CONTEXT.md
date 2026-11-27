@@ -170,6 +170,7 @@ vite build && node scripts/prerender-seo.js
 | `/ai`                         | `AskSahayaAI.tsx`    | `dist/ai/index.html`                         | Interactive Portfolio Assistant Showcase (`index, follow`)  |
 | `/projects/prepmind-ai`       | `ProjectDetails.tsx` | `dist/projects/prepmind-ai/index.html`       | Detailed Case Study: PrepMind AI (`index, follow`)          |
 | `/projects/daily-spark`       | `ProjectDetails.tsx` | `dist/projects/daily-spark/index.html`       | Detailed Case Study: Daily Spark (`index, follow`)          |
+| `/projects/sli-vault`         | `ProjectDetails.tsx` | `dist/projects/sli-vault/index.html`         | Detailed Case Study: SLI Vault (`index, follow`)            |
 | `/projects/portfolio-website` | `ProjectDetails.tsx` | `dist/projects/portfolio-website/index.html` | Detailed Case Study: Portfolio Website (`index, follow`)    |
 
 ### Archived & Removed Routes
@@ -183,11 +184,18 @@ vite build && node scripts/prerender-seo.js
 ### Active Case Studies
 
 1. **Daily Spark** (`/projects/daily-spark`)
-   - **Type**: Minimalist Offline-First Habit Tracker (PWA & Mobile)
-   - **Tech Stack**: React, TypeScript, Vite, Tailwind CSS, IndexedDB, Capacitor Android
-   - **Live Application**: [https://daily-spark-app-da74b.web.app](https://daily-spark-app-da74b.web.app)
+   - **Type**: Minimalist Offline-First Habit Tracker (PWA, Mobile & Desktop)
+   - **Tech Stack**: React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Router, Capacitor, Tauri 2
+   - **Live Application**: [https://dailyspark.sahayasavari.dev/](https://dailyspark.sahayasavari.dev/)
    - **Source Repository**: [https://github.com/sahaya-savari/daily-spark](https://github.com/sahaya-savari/daily-spark)
-   - **Description**: Offline-first habit tracking PWA with IndexedDB local persistence and Capacitor native Android bridge integration.
+   - **Description**: Offline-first habit tracking PWA, Capacitor Android app, and Tauri 2 desktop app with local persistence, 6-month dither heatmap, and SHA-256 PIN lock.
+
+2. **SLI Vault** (`/projects/sli-vault`)
+   - **Type**: Local-First Cross-Platform Library for Links, Notes & Images
+   - **Tech Stack**: Flutter 3.47, Dart 3.13, SQLite (`sqflite` / `sqflite_common_ffi`), Android, Windows, Linux
+   - **Live Application**: [https://sahaya-savari.github.io/sli-vault/](https://sahaya-savari.github.io/sli-vault/)
+   - **Source Repository**: [https://github.com/sahaya-savari/sli-vault](https://github.com/sahaya-savari/sli-vault)
+   - **Description**: 100% offline cross-platform Flutter app storing links, Markdown notes, and images in app-private SQLite with portable SHA-256 verified ZIP v3 backups.
 
 2. **PrepMind AI** (`/projects/prepmind-ai`)
    - **Type**: AI Education & Interview Preparation Platform

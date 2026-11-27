@@ -7,7 +7,7 @@
 
 /* ─── Project Cards ─────────────────────────────────────────────────────── */
 
-/* Shared pixel canvas — always behind content */
+/* Shared pixel canvas - always behind content */
 .project-pixel-canvas {
   position: absolute;
   inset: 0;
@@ -18,7 +18,7 @@
   height: 100%;
 }
 
-/* Shared content layer — always above canvas */
+/* Shared content layer - always above canvas */
 .project-card-content {
   position: relative;
   z-index: 2;

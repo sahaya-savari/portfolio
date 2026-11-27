@@ -6,6 +6,8 @@ import RotatingText from "../components/RotatingText";
 import FocusText from "../components/FocusText";
 import { RainbowButton } from "../components/magicui/rainbow-button";
 import { Text3DFlip } from "../components/magicui/text-3d-flip";
+import { BorderBeam } from "../components/magicui/border-beam";
+import TechText from "../components/reactbits/TechText";
 
 // Static Badge Card fallback - visually matches Three.js 3D Lanyard badge to prevent layout/visual flash
 const StaticBadgeCard = () => (
@@ -17,18 +19,25 @@ const StaticBadgeCard = () => (
     </div>
 
     {/* ID Badge Card matching 3D Lanyard aspect ratio & dimensions */}
-    <div className="relative w-[180px] h-[255px] sm:w-[205px] sm:h-[290px] lg:w-[230px] lg:h-[325px] rounded-2xl overflow-hidden border border-white/20 bg-[#0b0b14] shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex items-center justify-center">
+    <div className="relative w-[190px] h-[268px] sm:w-[218px] sm:h-[308px] lg:w-[240px] lg:h-[340px] rounded-2xl overflow-hidden bg-[#09090f] shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
       <img
         src={`${import.meta.env.BASE_URL}profile.webp`}
         alt="Sahaya Savari F"
-        width={240}
-        height={340}
+        width={255}
+        height={360}
         className="w-full h-full object-cover object-top"
         loading="eager"
         decoding="async"
       />
-      <div className="absolute inset-0 bg-gradient-to-tr from-black/30 via-transparent to-white/10 pointer-events-none" />
-      <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/15 pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#09090f] via-[#09090f]/85 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-3 flex flex-col items-center text-center px-3 pointer-events-none">
+        <span className="font-heading font-bold text-base sm:text-lg tracking-wide text-white leading-tight">
+          AI DEV
+        </span>
+        <span className="font-mono text-[9px] tracking-widest text-indigo-300/95 mt-0.5">
+          SAHAYA SAVARI F
+        </span>
+      </div>
     </div>
   </div>
 );
@@ -233,7 +242,7 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
                 className="relative order-1 md:order-2 shrink-0 group"
                 onPointerEnter={() => setEnableInteractiveEffects(true)}
               >
-                <div className="relative w-[185px] h-[265px] sm:w-[215px] sm:h-[305px] lg:w-[235px] lg:h-[335px]">
+                <div className="relative w-[190px] h-[268px] sm:w-[218px] sm:h-[308px] lg:w-[240px] lg:h-[340px]">
                   {enableInteractiveEffects ? (
                     <div className="absolute -inset-x-[60px] -top-6 -bottom-6 sm:-inset-x-[70px] md:-inset-x-[95px] lg:-inset-x-[115px]">
                       <Suspense fallback={<StaticBadgeCard />}>
@@ -245,6 +254,25 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
                   )}
                 </div>
               </div>
+            </div>
+
+            {/* Interactive TechText Title (separate from Sahaya Savari F) */}
+            <div className="w-full max-w-2xl h-[68px] sm:h-[84px] mx-auto mt-2">
+              <TechText
+                text="AI & ML ENGINEER"
+                fontWeight={600}
+                fontSize={64}
+                color="#ffffff"
+                accentColor="#a5b4fc"
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                intro="none"
+                introDuration={2}
+                clickKick
+                guides={false}
+              />
             </div>
 
             <div className="flex flex-row flex-wrap items-center justify-center gap-2 sm:gap-3 w-full max-w-full px-2 sm:px-4 mt-3 sm:mt-4">
@@ -277,9 +305,9 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
           {/* LCP Text: High contrast with subtle shadow for crisp readability over flowers */}
           <p className="text-white/95 font-body font-normal text-sm sm:text-base md:text-lg max-w-2xl mb-6 sm:mb-8 leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">
             M.Sc. Artificial Intelligence student building and shipping web applications with React,
-            TypeScript, Next.js, and Python. Deployed practical tools including Daily Spark,
-            PrepMind AI, and the VibeCraft campus apps. Seeking Summer 2027 internships in software
-            engineering, backend, and applied AI.
+            TypeScript, Next.js, and Python. Deployed practical tools including Daily Spark, SLI
+            Vault, PrepMind AI, and the VibeCraft campus apps. Seeking Summer 2027 internships in
+            software engineering, backend, and applied AI.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3 sm:gap-4">
@@ -301,13 +329,14 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
 
           {/* Recruiter Quick View Card */}
           <div
-            className="mt-12 w-full max-w-4xl rounded-3xl border border-white/[0.08] transition-all duration-700"
+            className="relative overflow-hidden mt-12 w-full max-w-4xl rounded-3xl border border-white/[0.08] transition-all duration-700"
             style={{
               background: "rgba(10, 10, 14, 0.65)",
               backdropFilter: "blur(20px)",
               boxShadow: "0 0 0 1px rgba(255,255,255,0.02), 0 20px 50px rgba(0,0,0,0.4)",
             }}
           >
+            <BorderBeam size={140} duration={8} colorFrom="#a5b4fc" colorTo="#38bdf8" />
             <div className="grid md:grid-cols-3 gap-8 p-6 md:p-8 text-left">
               {/* Left Column: Core Credentials & Bio info */}
               <div className="md:col-span-2 space-y-6">

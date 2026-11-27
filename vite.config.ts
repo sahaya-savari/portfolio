@@ -58,6 +58,7 @@ export default defineConfig({
               { path: "/projects/nelsync-ai" },
               { path: "/projects/vibecraft-2026" },
               { path: "/projects/daily-spark" },
+              { path: "/projects/sli-vault" },
               { path: "/projects/prepmind-ai" },
               { path: "/projects/portfolio-website" },
             ],

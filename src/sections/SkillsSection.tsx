@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, memo, lazy, Suspense } from "react";
 import { Database, Brain, Code, Terminal } from "lucide-react";
 import SkillAccordion from "../components/ui/SkillAccordion";
 import SectionBadge from "../components/ui/SectionBadge";
+import SectionTechTitle from "../components/reactbits/SectionTechTitle";
 import { Marquee } from "../components/magicui/marquee";
 
 const Galaxy = lazy(() => import("../components/ui/Galaxy/Galaxy"));
@@ -56,9 +57,7 @@ const SkillsSection = memo(() => {
       <div className="max-w-screen-xl mx-auto relative z-10">
         <div className="mb-12">
           <SectionBadge>Capabilities &amp; Learning Journey</SectionBadge>
-          <h2 className="text-fluid-section-heading font-heading font-bold text-white tracking-tight leading-[0.9] mb-4">
-            Core Proficiencies <br /> &amp; Active Learning.
-          </h2>
+          <SectionTechTitle lines={["Core Proficiencies", "& Active Learning."]} />
           <p className="text-white/60 font-body font-light text-lg max-w-2xl">
             A transparent overview of technologies I am actively studying in my M.Sc. Artificial
             Intelligence program, learning through coursework, and applying across hands-on

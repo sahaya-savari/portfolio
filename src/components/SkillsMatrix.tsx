@@ -57,18 +57,6 @@ const EVIDENCE_DATA: SkillEvidence[] = [
     certification: "IBM Data Analyst Specialization",
     experience: "B.Sc. Data science & analytics coursework",
   },
-  {
-    skill: "Git & GitHub",
-    project: "Daily Spark, VibeCraft 2026 & Portfolio",
-    certification: "Web Development and Software Engineering",
-    experience: "Version control workflows & team collaboration",
-  },
-  {
-    skill: "Vercel & Firebase",
-    project: "VibeCraft 2026, PrepMind AI & Daily Spark",
-    certification: "Web Development and Software Engineering",
-    experience: "Production deployments & SPA hosting",
-  },
 ];
 
 const SkillsMatrix = memo(function SkillsMatrix() {

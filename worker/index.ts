@@ -44,8 +44,8 @@ Your goal is to inform recruiters, hiring managers, and collaborators about Saha
   * Practiced responsive frontend design with React.js, backend fundamentals with Node.js and PostgreSQL, and REST APIs.
 
 ### Hackathons & Honors (1:1 Verified Match with LinkedIn):
-1. **AIxcelerate 2026 - Overall Champion** (Dhanalakshmi Srinivasan University, 66 teams) — NelSync AI (Agri-tech ML logistics).
-2. **Top 5 Finalist (Out of 110 Teams, 440 Participants) - VibeCraft 2026 Hackathon** (SRM IST Trichy YUVA'26) — Team NeuraGenZers (Dual campus web apps).
+1. **AIxcelerate 2026 - Overall Champion** (Dhanalakshmi Srinivasan University, 66 teams) - NelSync AI (Agri-tech ML logistics).
+2. **Top 5 Finalist (Out of 110 Teams, 440 Participants) - VibeCraft 2026 Hackathon** (SRM IST Trichy YUVA'26) - Team NeuraGenZers (Dual campus web apps).
 3. **BOOTFEST 2K26 - Quiz Winner, CTF Runner-up & Overall Runner-up** (Bishop Heber College, PG Dept of CS).
 4. **Achievers Day - Interdepartmental Contest Winner (Certificate of Merit)** (St. Joseph's College Autonomous).
 5. **AION 2K26 – Event In-Charge (Treasure Titans)** (Department of AI, St. Joseph's College Autonomous).
@@ -60,13 +60,14 @@ Your goal is to inform recruiters, hiring managers, and collaborators about Saha
 - **NelSync AI**: Overall Champion (66 teams) at AIxcelerate 2026. 4-stage AI optimization layer for paddy procurement in Tamil Nadu: predict, optimize, schedule, monitor.
 - **VibeCraft 2026 (NeuraGenZers)**: Top 5 Finalist (110 teams) at YUVA'26. Dual campus web applications combining attendance projection and smart room location.
 - **PrepMind AI**: Live web-based exam prep platform with topic-based MCQ practice, interactive study tools, AI tutoring, and fallback question banks.
-- **Daily Spark**: Offline-first habit and streak tracking application built with React, TypeScript, and IndexedDB with Capacitor Android support.
+- **Daily Spark**: Offline-first habit and streak tracking application built with React 19, TypeScript, and local storage with Capacitor Android and Tauri 2 desktop support (https://dailyspark.sahayasavari.dev/).
+- **SLI Vault**: Private, local-first cross-platform library for links, Markdown notes, and images built with Flutter, Dart, and SQLite for Android, Windows, and Linux (https://sahaya-savari.github.io/sli-vault/demo/).
 - **Portfolio Website**: High-performance SPA with sub-second load, manual Vite chunk splitting, and WCAG AA accessibility.
 
 ### Education (LinkedIn Verified):
-1. **Master of Science, AI** — St. Joseph's College (Autonomous), Tiruchirappalli (July 2025 – May 2027)
-2. **Bachelor of Science, Data science** — Thiagarajar College, Madurai (August 2022 – May 2025) [65.06%]
-3. **HSC, BIO-MATHS (Maths Physics Chemistry Biology)** — St. Mary's Higher Secondary School, Madurai (June 2020 – July 2022)
+1. **Master of Science, AI** - St. Joseph's College (Autonomous), Tiruchirappalli (July 2025 – May 2027)
+2. **Bachelor of Science, Data science** - Thiagarajar College, Madurai (August 2022 – May 2025) [65.06%]
+3. **HSC, BIO-MATHS (Maths Physics Chemistry Biology)** - St. Mary's Higher Secondary School, Madurai (June 2020 – July 2022)
 `;
 
 export default {

@@ -58,7 +58,13 @@
     <loc>https://sahayasavari.dev/projects/daily-spark</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-11-27</lastmod>
+  </url>
+  <url>
+    <loc>https://sahayasavari.dev/projects/sli-vault</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://sahayasavari.dev/projects/portfolio-website</loc>

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import SectionBadge from "../components/ui/SectionBadge";
+import SectionTechTitle from "../components/reactbits/SectionTechTitle";
 import { EXPERIENCES, HONORS_AND_AWARDS, HonorAward, HonorMedia } from "../data";
 import { lockScroll, unlockScroll } from "../utils/scrollLock";
 
@@ -87,8 +88,8 @@ const CardImageSlider = ({
         "relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-neutral-900/90 cursor-pointer border border-white/10 group-hover:border-white/25 transition-colors"
       }
     >
-      {/* Clean high-contrast dark studio backing - eliminates any blurry backdrop artifacts */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#111622] via-[#0b0e14] to-[#06080c] pointer-events-none" />
+      {/* Clean high-contrast dark obsidian backing matching site card surfaces */}
+      <div className="absolute inset-0 bg-black/90 pointer-events-none" />
 
       {/* Main Image: 100% visible, centered, fitted with clean padding so no heads, people, or text are cropped */}
       <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-5 z-10 pointer-events-none">
@@ -245,10 +246,7 @@ const ExperienceSection = memo(() => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
             <SectionBadge>Proven Track Record</SectionBadge>
-            <h2 className="text-fluid-section-heading font-heading font-bold text-white tracking-tight leading-[0.9] mb-4">
-              Work Experience &amp; <br />
-              Hackathon Honors.
-            </h2>
+            <SectionTechTitle lines={["Work Experience &", "Hackathon Honors."]} />
             <p className="text-white/70 font-body font-light text-base md:text-lg leading-relaxed">
               Demonstrated experience as Digital Marketing Intern at HodoLabs with focus on
               technical SEO, PageSpeed optimizations, and web performance, combined with
@@ -407,7 +405,7 @@ const ExperienceSection = memo(() => {
                 >
                   {/* LEFT: Standalone Large Event Photo Showcase */}
                   <div className="w-full lg:w-1/2 flex flex-col">
-                    <div className="relative w-full h-[320px] sm:h-[400px] lg:h-full lg:min-h-[480px] rounded-3xl overflow-hidden bg-neutral-900/90 border border-white/10 hover:border-white/25 transition-colors shadow-2xl group flex items-center justify-center">
+                    <div className="relative w-full h-[320px] sm:h-[400px] lg:h-full lg:min-h-[480px] rounded-3xl overflow-hidden bg-[rgba(10,10,14,0.65)] backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-colors shadow-2xl group flex items-center justify-center">
                       <CardImageSlider
                         images={award.images}
                         fallbackCover={award.coverImage}
@@ -419,7 +417,7 @@ const ExperienceSection = memo(() => {
                   </div>
 
                   {/* RIGHT: Standalone Dark Glass Detail Card */}
-                  <div className="w-full lg:w-1/2 relative rounded-3xl border border-white/10 bg-[#0d1117]/95 backdrop-blur-2xl p-7 sm:p-9 lg:p-10 flex flex-col justify-between shadow-2xl min-h-[460px] lg:min-h-[480px]">
+                  <div className="w-full lg:w-1/2 relative rounded-3xl border border-white/[0.08] bg-[rgba(10,10,14,0.65)] backdrop-blur-xl p-7 sm:p-9 lg:p-10 flex flex-col justify-between shadow-2xl min-h-[460px] lg:min-h-[480px]">
                     <div>
                       {/* Top Row: Refined Amber Trophy Icon + Date */}
                       <div className="flex items-center justify-between gap-3 mb-4">

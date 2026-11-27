@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { ArrowUpRight, BookOpen, Clock, Calendar, ExternalLink } from "lucide-react";
 import { ARTICLES, Article } from "../data";
 import SectionBadge from "../components/ui/SectionBadge";
+import SectionTechTitle from "../components/reactbits/SectionTechTitle";
 import ArticleReaderModal from "../components/ArticleReaderModal";
 
 const ArticleCard = ({ article, onRead }: { article: Article; onRead: () => void }) => {
@@ -82,9 +83,7 @@ const BlogSection = memo(() => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8">
             <div className="max-w-2xl">
               <SectionBadge>Writings & Articles</SectionBadge>
-              <h2 className="text-fluid-section-heading font-heading font-bold text-white tracking-tight leading-[0.9] mb-4">
-                Developer Blog &amp; <br /> Technical Insights.
-              </h2>
+              <SectionTechTitle lines={["Developer Blog &", "Technical Insights."]} />
               <p className="text-white/70 font-body font-light text-base md:text-lg leading-relaxed">
                 Practical engineering write-ups covering technical SEO &amp; Core Web Vitals
                 optimization at HodoLabs and offline-first React architecture with IndexedDB.

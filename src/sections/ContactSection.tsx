@@ -16,10 +16,12 @@ import {
   Github,
   Gitlab,
   Linkedin,
+  Code2,
 } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { scrollToSection } from "../utils/navigation";
 import HlsVideo from "../components/HlsVideo";
+import { BorderBeam } from "../components/magicui/border-beam";
 import { CONTACT_INFO } from "../data";
 
 const FAQS = [
@@ -425,8 +427,15 @@ const ContactSection = memo(
             <div className="lg:col-span-7">
               <form
                 onSubmit={handleFormSubmit}
-                className="liquid-glass-strong rounded-3xl border border-white/15 p-6 sm:p-8 shadow-2xl backdrop-blur-2xl text-left space-y-5"
+                className="relative overflow-hidden liquid-glass-strong rounded-3xl border border-white/15 p-6 sm:p-8 shadow-2xl backdrop-blur-2xl text-left space-y-5"
               >
+                <BorderBeam
+                  size={160}
+                  duration={8}
+                  colorFrom="#ffaa40"
+                  colorTo="#9c40ff"
+                  borderWidth={1.5}
+                />
                 <div>
                   <h3 className="font-heading font-bold text-xl sm:text-2xl text-white">
                     Send Me a Message
@@ -623,14 +632,14 @@ const ContactSection = memo(
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+                      className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-start sm:items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
                       aria-expanded={isOpen}
                     >
-                      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                      <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
                         <span className="text-[10px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded-md border border-white/10 bg-white/5 text-white/60 shrink-0">
                           {faq.category}
                         </span>
-                        <span className="font-heading font-semibold text-sm sm:text-base text-white truncate">
+                        <span className="font-heading font-semibold text-sm sm:text-base text-white leading-snug whitespace-normal break-words">
                           {faq.question}
                         </span>
                       </div>
@@ -697,6 +706,16 @@ const ContactSection = memo(
                 title="LinkedIn"
               >
                 <Linkedin size={16} />
+              </a>
+              <a
+                href="https://leetcode.com/u/sahaya_savari/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full flex items-center justify-center border border-white/10 bg-white/5 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200"
+                aria-label="LeetCode profile"
+                title="LeetCode"
+              >
+                <Code2 size={16} />
               </a>
               <button
                 type="button"

@@ -111,11 +111,24 @@ export function answerQuestion(query: string): string {
     return (
       `**Daily Spark - Minimalist Offline-First Habit Tracker**\n\n` +
       `Designed around atomic habit psychology to remove friction from daily routine building.\n\n` +
-      `• Local-first architecture using IndexedDB for zero-latency, private offline logging.\n` +
-      `• Native mobile wrapper compatibility via Capacitor.\n` +
-      `• Streak visualization, completion velocity heatmaps, and customizable routine triggers.\n\n` +
-      `**Tech Stack:** React, TypeScript, IndexedDB, Tailwind CSS, Capacitor.\n` +
-      `[Live Platform](${p?.link || "https://sahayasavari.dev/projects/daily-spark"})`
+      `• Local-first architecture using IndexedDB / local storage for zero-latency, private offline logging.\n` +
+      `• Cross-platform support via Capacitor (Android) and Tauri 2 (Windows/Linux desktop).\n` +
+      `• Streak visualization, 6-month activity heatmap, and customizable routine triggers.\n\n` +
+      `**Tech Stack:** React 19, TypeScript, Tailwind CSS v4, Capacitor, Tauri 2.\n` +
+      `[Live Platform](${p?.link || "https://dailyspark.sahayasavari.dev/"})`
+    );
+  }
+
+  if (hasAny(q, ["sli vault", "slivault", "vault", "flutter"])) {
+    const p = PROJECTS.find((proj) => proj.id === "sli-vault");
+    return (
+      `**SLI Vault - Local-First Library for Links, Notes & Images**\n\n` +
+      `A minimal, private, cross-platform Flutter application for saving links, Markdown notes, and images into app-private SQLite storage with zero accounts or telemetry.\n\n` +
+      `• Cross-platform v1.0.1 releases for Android, Windows, and Linux (plus F-Droid recipe).\n` +
+      `• Portable ZIP v3 backups with SHA-256 verification and optional biometric lock.\n` +
+      `• Tag cloud, domain filters, OpenGraph previews, and OLED Black theme.\n\n` +
+      `**Tech Stack:** Flutter, Dart, SQLite (sqflite / sqflite_common_ffi).\n` +
+      `[Live Browser Demo](${p?.link || "https://sahaya-savari.github.io/sli-vault/demo/"}) · [GitHub](https://github.com/sahaya-savari/sli-vault)`
     );
   }
 

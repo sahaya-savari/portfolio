@@ -3,6 +3,7 @@ import { Github, ArrowUpRight, Search, ExternalLink, Trophy } from "lucide-react
 import { useNavigate, Link } from "@/lib/router-compat";
 import { PROJECTS, Project } from "../data";
 import SectionBadge from "../components/ui/SectionBadge";
+import SectionTechTitle from "../components/reactbits/SectionTechTitle";
 import { useSpotlight } from "../components/reactbits/useSpotlight";
 import "./ProjectsSection.css";
 
@@ -475,6 +476,7 @@ const CATEGORIES = [
   "AI / ML",
   "Python",
   "React",
+  "Flutter",
   "Firebase",
   "Full Stack",
   "Data Analytics",
@@ -505,6 +507,10 @@ const ProjectsSection = memo(() => {
       } else if (activeCategory === "React") {
         matchesCategory =
           p.stack.toLowerCase().includes("react") || p.techStack.some((t) => /react/i.test(t));
+      } else if (activeCategory === "Flutter") {
+        matchesCategory =
+          p.stack.toLowerCase().includes("flutter") ||
+          p.techStack.some((t) => /flutter|dart/i.test(t));
       } else if (activeCategory === "Firebase") {
         matchesCategory = p.techStack.some((t) => /firebase/i.test(t));
       } else if (activeCategory === "Full Stack") {
@@ -541,9 +547,7 @@ const ProjectsSection = memo(() => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8">
             <div className="max-w-2xl">
               <SectionBadge>Selected Work</SectionBadge>
-              <h2 className="text-fluid-section-heading font-heading font-bold text-white tracking-tight leading-[0.9] mb-4">
-                Projects.
-              </h2>
+              <SectionTechTitle lines={["Projects."]} />
               <p className="text-white/60 font-body font-light text-base md:text-lg leading-relaxed">
                 Explore my portfolio of software applications, Machine Learning models, and web
                 solutions. Each featured project showcases practical architecture built with Python,

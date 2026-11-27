@@ -55,7 +55,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "My contribution: built the first pitch deck, drove research behind the final presentation, coordinated the team, and led Q&A prep.",
     ],
     demoUrl: "https://lnkd.in/ghBUvf4P",
-    statusBadge: "Overall Champion (66 Teams) - AIxcelerate 2026",
+    statusBadge: "🏆 Overall Champion (66 Teams) - AIxcelerate 2026",
   },
   "prepmind-ai": {
     id: "prepmind-ai",
@@ -92,9 +92,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   "daily-spark": {
     id: "daily-spark",
     title: "Daily Spark",
-    tagline: "Minimalist Offline Habit Tracker",
-    image:
-      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1000&auto=format&fit=crop&q=80",
+    tagline: "Calm, Offline-First Habit & Streak Tracker (Web PWA, Android & Desktop)",
+    image: "/projects/daily-spark-og.png",
     overview:
       "A privacy-first, local-storage based habit tracking application designed to help users build consistent routines without the clutter of traditional productivity tools.",
     problem:
@@ -118,7 +117,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Improved accessible design practices, ensuring full keyboard navigability.",
     ],
     githubUrl: "https://github.com/sahaya-savari/daily-spark",
-    demoUrl: "https://daily-spark-app-da74b.web.app",
+    demoUrl: "https://dailyspark.sahayasavari.dev/",
     relatedArticle: {
       title: "Offline-First Web Apps: Managing State and Persistence with React & IndexedDB",
       url: "https://blog.sahayasavari.dev/blog/offline-first-indexeddb-react",
@@ -129,8 +128,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     title: "Portfolio Website",
     seoTitle: "Portfolio Architecture & Engineering | Sahaya Savari",
     tagline: "High-Performance SPA Portfolio",
-    image:
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1000&auto=format&fit=crop&q=80",
+    image: "/og-image.jpg",
     overview:
       "A masterclass in modern frontend development, this portfolio leverages Framer Motion for liquid-smooth animations and hardware-accelerated transitions. It features a custom glassmorphism design system, responsive grids, and an isolated state architecture for maximum performance.",
     problem:
@@ -200,5 +198,37 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     statusBadge: "Top 5 Finalist (110 Teams) - VibeCraft 2026",
     demoUrl: "https://neuragenzers.vercel.app/",
+  },
+  "sli-vault": {
+    id: "sli-vault",
+    title: "SLI Vault",
+    seoTitle: "SLI Vault | Local-First Flutter Library | Sahaya Savari",
+    tagline: "Private, Local-First Library for Links, Notes & Images (Android, Windows, Linux)",
+    image: "/projects/sli-vault-og.png",
+    overview:
+      "SLI Vault is a unified cross-platform Flutter application for saving links, Markdown notes, and images into app-private SQLite storage with zero accounts, zero cloud sync, and zero telemetry.",
+    problem:
+      "Users saving links, screenshots, and notes across mobile and desktop often rely on cloud apps with accounts, tracking, and vendor lock-in.",
+    goals: [
+      "Store links, Markdown notes, and images 100% locally in app-private SQLite storage",
+      "Support portable SHA-256 verified ZIP v3 backups and CSV exports without vendor lock-in",
+      "Ship native signed releases for Android, Windows, and Linux with an interactive web demo",
+    ],
+    solution:
+      "Built SLI Vault with Flutter and Dart using app-private SQLite storage, portable SHA-256 verified ZIP v3 backups, offline Markdown notes, and optional biometric lock.",
+    architecture:
+      "Cross-platform Flutter 3.47 monorepo targeting Android (sqflite), Windows, and Linux (sqflite_common_ffi), with OpenGraph metadata extraction and zero analytics SDKs.",
+    techStack: ["Flutter", "Dart", "SQLite", "Android", "Windows", "Linux"],
+    challenges: [
+      "Supporting consistent SQLite storage and file-picker workflows across Android, Windows, and Linux.",
+      "Maintaining backward-compatible ZIP archive imports across v1, v2, and v3 backup formats.",
+    ],
+    lessons: [
+      "Local-first architecture with verifiable open backup formats builds strong user trust.",
+      "Packaging signed releases for GitHub Releases and F-Droid requires reproducible build scripts.",
+    ],
+    statusBadge: "Live Release v1.0.1 (Android, Windows & Linux)",
+    demoUrl: "https://sahaya-savari.github.io/sli-vault/demo/",
+    githubUrl: "https://github.com/sahaya-savari/sli-vault",
   },
 };

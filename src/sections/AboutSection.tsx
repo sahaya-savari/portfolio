@@ -2,6 +2,7 @@ import { memo } from "react";
 
 import SectionBadge from "../components/ui/SectionBadge";
 import Button from "../components/ui/PortfolioButton";
+import SectionTechTitle from "../components/reactbits/SectionTechTitle";
 
 interface AboutSectionProps {
   setShowResume: (show: boolean) => void;
@@ -13,9 +14,10 @@ const AboutSection = memo(({ setShowResume }: AboutSectionProps) => {
       <div className="relative z-10 max-w-screen-xl mx-auto grid lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-start">
         <div>
           <SectionBadge>About Me</SectionBadge>
-          <h2 className="text-fluid-section-heading font-heading font-bold text-white tracking-tight leading-[0.9] mb-12">
-            Engineering with <br /> purpose &amp; discipline.
-          </h2>
+          <SectionTechTitle
+            lines={["Engineering with", "purpose & discipline."]}
+            className="mb-12"
+          />
           <div className="space-y-8 text-white/60 font-body font-light text-lg leading-relaxed max-w-xl">
             <p>
               I am <strong>Sahaya Savari F</strong>, an M.Sc. Artificial Intelligence student at St.

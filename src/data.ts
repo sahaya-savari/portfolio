@@ -216,31 +216,38 @@ export const PROJECTS: Project[] = [
     id: "daily-spark",
     title: "Daily Spark",
     tag: "Productivity App",
-    desc: "An offline-first habit and daily streak application built with React, TypeScript, Vite, Tailwind CSS, and IndexedDB, with Capacitor support for Android.",
-    stack: "React · TypeScript · Capacitor",
-    link: "https://daily-spark-app-da74b.web.app",
+    desc: "A calm, offline-first habit and streak tracker built with React 19, TypeScript, Vite, Tailwind CSS v4, and TanStack Router, shipping as a PWA, Capacitor Android APK, and Tauri 2 desktop app.",
+    stack: "React 19 · TypeScript · Capacitor · Tauri 2",
+    link: "https://dailyspark.sahayasavari.dev/",
     status: "Live",
     github: "https://github.com/sahaya-savari/daily-spark",
-    image:
-      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1000&auto=format&fit=crop&q=80",
+    image: "/projects/daily-spark-og.png",
     longDesc:
-      "Daily Spark is a minimalist productivity app designed to help users build consistent daily routines offline without distraction. Habit logs and streak metrics persist locally on the device via IndexedDB.",
+      "Daily Spark is an offline-first, local-first habit and streak tracker built around calm consistency (no accounts, no ads, no analytics). Features a 6-month dither activity heatmap, 1-tap check-ins with procedural Web Audio micro-ticks and mobile haptics, sandbox-validated JSON/CSV/Markdown exports, configurable midnight rollover, and SHA-256 PIN/biometric lock.",
     metrics: [
-      { label: "Core Tech", value: "React, IndexedDB" },
-      { label: "Mobile", value: "Capacitor Android" },
-      { label: "Architecture", value: "Offline-First PWA" },
+      { label: "Quality", value: "452/452 Tests Passing" },
+      { label: "Platforms", value: "Web PWA, Android & Desktop" },
+      { label: "Architecture", value: "100% Offline-First" },
     ],
     features: [
-      "Offline Habit Tracking",
-      "IndexedDB Persistence",
-      "Capacitor Android Build",
-      "Streak Analytics",
+      "1-Tap Habit Check-In, Swipe Gestures & Vacation Freeze",
+      "6-Month Dither Heatmap & Calm Streak Milestones",
+      "Sandbox-Validated JSON Backup, CSV & Markdown Export",
+      "SHA-256 PIN Lock, Biometric Unlock & Procedural Web Audio",
     ],
     problem:
-      "Traditional productivity tools require constant internet connectivity and clutter the UI with unwanted social feeds.",
+      "Traditional habit trackers require cloud accounts, clutter the UI with social feeds, and punish missed days with anxiety-inducing streak resets.",
     architecture:
-      "Client-heavy Progressive Web App (PWA) with Capacitor support for Android. Data structures persist locally in IndexedDB and sync through React Context API.",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "IndexedDB", "Capacitor"],
+      "Reactive local-storage store with normalized date keys (configurable midnight rollover), staging-validated backup sandbox, PWA service worker, Capacitor Android bridge, and Tauri 2 desktop packaging.",
+    techStack: [
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "TanStack Router",
+      "Vite",
+      "Capacitor",
+      "Tauri 2",
+    ],
     challenges:
       "Handling date-time streak calculation across different timezones entirely offline without a server.",
     results:
@@ -304,6 +311,52 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "sli-vault",
+    title: "SLI Vault",
+    tag: "Cross-Platform App",
+    desc: "A minimal, private, local-first library for links, Markdown notes, and images on Android, Windows, and Linux built with Flutter 3.47, Dart 3.13, and SQLite.",
+    stack: "Flutter 3.47 · Dart 3.13 · SQLite",
+    link: "https://sahaya-savari.github.io/sli-vault/",
+    status: "Live",
+    github: "https://github.com/sahaya-savari/sli-vault",
+    image: "/projects/sli-vault-og.png",
+    longDesc:
+      "SLI Vault (v1.0.1) is a 100% offline cross-platform Flutter application for saving links, Markdown notes, and images into app-private SQLite storage with zero accounts, zero cloud sync, and zero telemetry. Includes OpenGraph link previews, dominant color palette extraction, portable SHA-256 verified ZIP v3 backups, signed Android/Windows/Linux releases, F-Droid recipe, and a live streaming Android browser demo.",
+    metrics: [
+      { label: "Platforms", value: "Android, Windows & Linux" },
+      { label: "Storage", value: "100% Local SQLite" },
+      { label: "Release", value: "v1.0.1 Signed FOSS (MIT)" },
+    ],
+    features: [
+      "Links, Markdown Notes (JetBrains Mono) & Color Palette Extractor",
+      "Tag Ribbon, Tag Cloud, Domain Filters & Reader Mode",
+      "Portable ZIP v3 Backups (SHA-256) & Formula-Safe CSV Export",
+      "Biometric Lock, 3 Visual Styles & OLED Black Theme",
+    ],
+    problem:
+      "Bookmark managers and note apps typically lock personal links, screenshots, and notes behind cloud accounts, subscriptions, and analytics trackers.",
+    architecture:
+      "Built with Flutter 3.47 and Dart 3.13 using sqflite on Android and sqflite_common_ffi on Windows/Linux, paired with SHA-256 verified portable ZIP v3 backups, OpenGraph metadata extraction, and a companion Vite + TanStack Start showcase website.",
+    techStack: ["Flutter", "Dart", "SQLite", "sqflite", "Android", "Windows", "Linux"],
+    challenges:
+      "Maintaining consistent SQLite persistence, portable backup/restore compatibility across archive versions, and responsive layouts across mobile and desktop targets.",
+    results:
+      "Shipped v1.0.1 signed releases across Android, Windows, and Linux, verified F-Droid packaging recipe, and launched an interactive browser APK demo.",
+    lessonsLearned:
+      "Designing strict local-first schemas and verifiable ZIP export formats gives users true data ownership without cloud infrastructure.",
+    futureImprovements:
+      "Complete F-Droid 90-day listing milestone and expand community translations.",
+    theme: {
+      bg: "linear-gradient(180deg, rgba(180,83,9,0.35) 0%, rgba(15,23,42,0.8) 100%)",
+      border: "rgba(245,158,11,0.3)",
+      glow: "rgba(245,158,11,0.15)",
+      tagBg: "rgba(245,158,11,0.2)",
+      tagText: "#fcd34d",
+      iconBg: "rgba(245,158,11,0.15)",
+      iconColor: "#fcd34d",
+    },
+  },
+  {
     id: "portfolio-website",
     title: "Portfolio Website",
     tag: "Web Development",
@@ -312,8 +365,7 @@ export const PROJECTS: Project[] = [
     link: "https://sahayasavari.dev",
     status: "Live",
     github: "https://github.com/sahaya-savari/portfolio",
-    image:
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1000&auto=format&fit=crop&q=80",
+    image: "/og-image.jpg",
     longDesc:
       "A masterclass in modern frontend development, this portfolio leverages Framer Motion for liquid-smooth animations and hardware-accelerated transitions. It features a custom glassmorphism design system, responsive grids, and an isolated state architecture for maximum performance.",
     metrics: [
