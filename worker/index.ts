@@ -93,7 +93,8 @@ export default {
       return new Response("Method Not Allowed", { status: 405 });
     }
 
-    if (!env.GROQ_API_KEY) {
+    const groqApiKey = env.GROQ_API_KEY?.trim();
+    if (!groqApiKey) {
       return new Response(JSON.stringify({ error: "GROQ_API_KEY not configured" }), {
         status: 503,
         headers: { "Content-Type": "application/json" },
@@ -107,7 +108,7 @@ export default {
       const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${env.GROQ_API_KEY}`,
+          Authorization: `Bearer ${groqApiKey}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
