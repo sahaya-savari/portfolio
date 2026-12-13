@@ -5,8 +5,12 @@ import { scrollToSection } from "../utils/navigation";
 import RotatingText from "../components/RotatingText";
 import FocusText from "../components/FocusText";
 import { RainbowButton } from "../components/magicui/rainbow-button";
-import { Text3DFlip } from "../components/magicui/text-3d-flip";
-import { BorderBeam } from "../components/magicui/border-beam";
+const Text3DFlip = lazy(() =>
+  import("../components/magicui/text-3d-flip").then((m) => ({ default: m.Text3DFlip })),
+);
+const BorderBeam = lazy(() =>
+  import("../components/magicui/border-beam").then((m) => ({ default: m.BorderBeam })),
+);
 const TechText = lazy(() => import("../components/reactbits/TechText"));
 
 // Static Badge Card fallback - visually matches Three.js 3D Lanyard badge to prevent layout/visual flash
@@ -42,18 +46,26 @@ const StaticBadgeCard = () => (
   </div>
 );
 
-// Magic UI Text 3D Flip heading with Plus Jakarta Sans & reduced semibold weight
-const HeroHeadingName = () => (
-  <Text3DFlip
-    className="text-[clamp(1.85rem,7.2vw,6.5rem)] font-heading font-semibold tracking-tight text-white inline-flex flex-nowrap whitespace-nowrap justify-center md:justify-start leading-[0.95] drop-shadow-[0_2px_24px_rgba(255,255,255,0.22)]"
-    textClassName="text-white whitespace-nowrap"
-    flipTextClassName="text-white/85 whitespace-nowrap"
-    staggerDuration={0.035}
-    rotateDirection="top"
-  >
-    Sahaya Savari F
-  </Text3DFlip>
-);
+const HERO_HEADING_CLASS =
+  "text-[clamp(1.85rem,7.2vw,6.5rem)] font-heading font-semibold tracking-tight text-white inline-flex flex-nowrap whitespace-nowrap justify-center md:justify-start leading-[0.95] drop-shadow-[0_2px_24px_rgba(255,255,255,0.22)]";
+
+// Magic UI Text 3D Flip heading (defers framer-motion until desktop user interaction)
+const HeroHeadingName = ({ interactive }: { interactive: boolean }) =>
+  interactive ? (
+    <Suspense fallback={<span className={HERO_HEADING_CLASS}>Sahaya Savari F</span>}>
+      <Text3DFlip
+        className={HERO_HEADING_CLASS}
+        textClassName="text-white whitespace-nowrap"
+        flipTextClassName="text-white/85 whitespace-nowrap"
+        staggerDuration={0.035}
+        rotateDirection="top"
+      >
+        Sahaya Savari F
+      </Text3DFlip>
+    </Suspense>
+  ) : (
+    <span className={HERO_HEADING_CLASS}>Sahaya Savari F</span>
+  );
 
 interface HeroSectionProps {
   setShowResume: (show: boolean) => void;
@@ -204,7 +216,7 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
                 className="font-heading not-italic font-semibold text-white order-2 md:order-1 mb-4 md:mb-0 text-center md:text-left shrink-0"
                 style={{ fontStyle: "normal" }}
               >
-                <HeroHeadingName />
+                <HeroHeadingName interactive={enableInteractiveEffects} />
               </h1>
 
               {/* Balanced Floating Ethereal Portrait (Hardware-composited via GPU CSS animation) */}
@@ -313,14 +325,16 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
 
           {/* Recruiter Quick View Card */}
           <div
-            className="relative overflow-hidden mt-12 w-full max-w-4xl rounded-3xl border border-white/[0.08] transition-all duration-700"
+            className="relative overflow-hidden mt-12 w-full max-w-4xl rounded-3xl border border-white/[0.08] bg-[#0a0a0e]/90 md:bg-[#0a0a0e]/65 md:backdrop-blur-xl transition-all duration-700"
             style={{
-              background: "rgba(10, 10, 14, 0.65)",
-              backdropFilter: "blur(20px)",
               boxShadow: "0 0 0 1px rgba(255,255,255,0.02), 0 20px 50px rgba(0,0,0,0.4)",
             }}
           >
-            <BorderBeam size={140} duration={8} colorFrom="#a5b4fc" colorTo="#38bdf8" />
+            {enableInteractiveEffects && (
+              <Suspense fallback={null}>
+                <BorderBeam size={140} duration={8} colorFrom="#a5b4fc" colorTo="#38bdf8" />
+              </Suspense>
+            )}
             <div className="grid md:grid-cols-3 gap-8 p-6 md:p-8 text-left">
               {/* Left Column: Core Credentials & Bio info */}
               <div className="md:col-span-2 space-y-6">

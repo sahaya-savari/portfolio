@@ -513,7 +513,7 @@ export const FEATURED_CREDENTIALS: FeaturedCredential[] = [
     credentialId: "HL/TRN/SJCT/2026/822",
     verifyUrl: "https://www.linkedin.com/in/sahaya-savari",
     linkedinUrl: "https://www.linkedin.com/in/sahaya-savari",
-    image: "/certificates/hodolabs-training-cert.png?v=hd3",
+    image: "/certificates/hodolabs-training-cert.webp?v=hd3",
     skills: [
       "Web Development",
       "Software Engineering",
