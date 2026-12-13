@@ -139,7 +139,9 @@ const CertificationsSection = memo(() => {
                         src={cred.image}
                         alt={`${cred.title} certificate`}
                         className="max-h-full max-w-full object-contain object-center relative z-10 shadow-md rounded [image-rendering:-webkit-optimize-contrast] [image-rendering:high-quality]"
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
                       />
 
                       {/* Quick View Hover Indicator */}

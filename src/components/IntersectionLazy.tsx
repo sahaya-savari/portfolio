@@ -27,8 +27,8 @@ export default function IntersectionLazy({
 }: IntersectionLazyProps) {
   const isServer = typeof window === "undefined";
   const hasHash = !isServer && Boolean(window.location.hash);
-  const [hasIntersected, setHasIntersected] = useState(isServer || hasHash);
-  const [isStable, setIsStable] = useState(isServer || hasHash);
+  const [hasIntersected, setHasIntersected] = useState(hasHash);
+  const [isStable, setIsStable] = useState(hasHash);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   // Intersection observer - fire early (400px before viewport)
@@ -49,7 +49,7 @@ export default function IntersectionLazy({
           observer.disconnect();
         }
       },
-      { rootMargin: "600px" },
+      { rootMargin: "200px" },
     );
 
     if (wrapperRef.current) observer.observe(wrapperRef.current);

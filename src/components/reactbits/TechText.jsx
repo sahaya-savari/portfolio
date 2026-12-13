@@ -973,10 +973,11 @@ const TechText = ({
     schemeQuery?.addEventListener?.('change', wake);
     if (document.fonts) document.fonts.ready.then(fontsLoaded, fontsLoaded);
 
-    resize();
+    const initRaf = requestAnimationFrame(resize);
 
     return () => {
       alive = false;
+      cancelAnimationFrame(initRaf);
       cancelAnimationFrame(raf);
       wakeRef.current = () => {};
       resizeObserver.disconnect();

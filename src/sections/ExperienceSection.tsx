@@ -97,7 +97,9 @@ const CardImageSlider = ({
           key={currentPhoto.url}
           src={currentPhoto.url}
           alt={`${title} - image ${currentIndex + 1}`}
-          loading="eager"
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
           className="max-h-full max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl [image-rendering:-webkit-optimize-contrast] [image-rendering:high-quality]"
         />
       </div>

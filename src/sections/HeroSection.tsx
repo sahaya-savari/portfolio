@@ -7,7 +7,7 @@ import FocusText from "../components/FocusText";
 import { RainbowButton } from "../components/magicui/rainbow-button";
 import { Text3DFlip } from "../components/magicui/text-3d-flip";
 import { BorderBeam } from "../components/magicui/border-beam";
-import TechText from "../components/reactbits/TechText";
+const TechText = lazy(() => import("../components/reactbits/TechText"));
 
 // Static Badge Card fallback - visually matches Three.js 3D Lanyard badge to prevent layout/visual flash
 const StaticBadgeCard = () => (
@@ -70,7 +70,7 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
   const [enableInteractiveEffects, setEnableInteractiveEffects] = useState(false);
 
-  // Interactive 3D Lanyard ID Card (Smooth 60fps desktop physics, crisp GPU CSS float on mobile)
+  // Interactive 3D Lanyard ID Card (activates on user interaction to keep initial TBT near zero)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -78,47 +78,16 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
       window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
     if (isReducedMotion || isMobileOrTouch) return;
 
-    let idleId: number | undefined;
-    let timerId: ReturnType<typeof setTimeout> | undefined;
-
-    const enable = () => {
+    const onUserInteraction = () => {
       setEnableInteractiveEffects(true);
     };
-
-    // Warm up interactive 3D physics badge after page is fully settled, or on hover
-    if ("requestIdleCallback" in window) {
-      idleId = (
-        window as unknown as {
-          requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
-        }
-      ).requestIdleCallback(enable, { timeout: 12000 });
-    } else {
-      timerId = setTimeout(enable, 8000);
-    }
-
-    // On user interaction: defer activation so the interaction itself runs unblocked
-    const onUserInteraction = () => {
-      window.removeEventListener("pointerdown", onUserInteraction);
-      if ("requestIdleCallback" in window) {
-        (
-          window as unknown as {
-            requestIdleCallback: (cb: () => void) => number;
-          }
-        ).requestIdleCallback(enable);
-      } else {
-        setTimeout(enable, 150);
-      }
-    };
-    window.addEventListener("pointerdown", onUserInteraction, { once: true, passive: true });
+    const events = ["pointerdown", "keydown", "scroll", "wheel"] as const;
+    events.forEach((ev) =>
+      window.addEventListener(ev, onUserInteraction, { once: true, passive: true }),
+    );
 
     return () => {
-      if (idleId && "cancelIdleCallback" in window) {
-        (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(
-          idleId,
-        );
-      }
-      if (timerId) clearTimeout(timerId);
-      window.removeEventListener("pointerdown", onUserInteraction);
+      events.forEach((ev) => window.removeEventListener(ev, onUserInteraction));
     };
   }, []);
 
@@ -133,7 +102,8 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
     const constrainedConnection =
       connection?.saveData || /(2g|3g)/.test(connection?.effectiveType || "");
 
-    if (prefersReducedMotion || constrainedConnection) return;
+    const isMobileViewport = window.innerWidth < 768;
+    if (prefersReducedMotion || constrainedConnection || isMobileViewport) return;
 
     const start = () => setShouldLoadVideo(true);
     const startDeferred = () => {
@@ -148,7 +118,7 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
       }
     };
 
-    const timer = window.setTimeout(startDeferred, 3000);
+    const timer = window.setTimeout(startDeferred, 5000);
 
     const events = ["scroll", "pointerdown", "touchstart", "keydown", "wheel"] as const;
     events.forEach((e) => window.addEventListener(e, startDeferred, { once: true, passive: true }));
@@ -178,8 +148,8 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
             alt=""
             width={960}
             height={540}
-            fetchPriority="low"
-            decoding="async"
+            fetchPriority="high"
+            decoding="sync"
             className={`w-full h-auto min-h-[340px] sm:min-h-[460px] md:min-h-0 object-cover md:object-contain transition-opacity duration-1000 ${
               isVideoLoaded ? "opacity-0 md:opacity-0" : "opacity-40"
             }`}
@@ -258,21 +228,35 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
 
             {/* Interactive TechText Title (separate from Sahaya Savari F) */}
             <div className="w-full max-w-2xl h-[68px] sm:h-[84px] mx-auto mt-2">
-              <TechText
-                text="AI & ML ENGINEER"
-                fontWeight={600}
-                fontSize={64}
-                color="#ffffff"
-                accentColor="#a5b4fc"
-                reveal="letter"
-                dashLength={4}
-                dashGap={2}
-                specks={15}
-                intro="none"
-                introDuration={2}
-                clickKick
-                guides={false}
-              />
+              {enableInteractiveEffects ? (
+                <Suspense
+                  fallback={
+                    <div className="w-full h-full flex items-center justify-center font-heading font-semibold text-3xl sm:text-5xl tracking-tight text-white">
+                      AI &amp; ML ENGINEER
+                    </div>
+                  }
+                >
+                  <TechText
+                    text="AI & ML ENGINEER"
+                    fontWeight={600}
+                    fontSize={64}
+                    color="#ffffff"
+                    accentColor="#a5b4fc"
+                    reveal="letter"
+                    dashLength={4}
+                    dashGap={2}
+                    specks={15}
+                    intro="none"
+                    introDuration={2}
+                    clickKick
+                    guides={false}
+                  />
+                </Suspense>
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-heading font-semibold text-3xl sm:text-5xl tracking-tight text-white">
+                  AI &amp; ML ENGINEER
+                </div>
+              )}
             </div>
 
             <div className="flex flex-row flex-wrap items-center justify-center gap-2 sm:gap-3 w-full max-w-full px-2 sm:px-4 mt-3 sm:mt-4">
