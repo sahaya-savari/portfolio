@@ -3,6 +3,12 @@
   "name": "sahaya-portfolio-ai",
   "main": "index.ts",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    {
+      "pattern": "sahayasavari.dev/api/chat",
+      "zone_name": "sahayasavari.dev",
+    },
+  ],
   "observability": {
     "enabled": true,
   },

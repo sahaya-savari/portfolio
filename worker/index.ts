@@ -68,13 +68,81 @@ Your goal is to inform recruiters, hiring managers, and collaborators about Saha
 Note: No undergraduate percentage or postgraduate CGPA is currently published. If asked, state that clearly.
 `;
 
+const ALLOWED_ORIGINS = new Set([
+  "https://sahayasavari.dev",
+  "https://www.sahayasavari.dev",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:4173",
+]);
+
+const MAX_BODY_BYTES = 16_384;
+const MAX_MESSAGES = 6;
+const MAX_MESSAGE_CHARS = 1000;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 20;
+
+const ipBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = ipBuckets.get(ip);
+  if (!entry || now >= entry.resetAt) {
+    ipBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
+
+function buildCorsHeaders(origin: string | null): Record<string, string> {
+  const headers: Record<string, string> = {
+    Vary: "Origin",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
+  };
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+  return headers;
+}
+
+function jsonError(
+  message: string,
+  status: number,
+  corsHeaders: Record<string, string>,
+  extraHeaders?: Record<string, string>,
+): Response {
+  return new Response(JSON.stringify({ error: message }), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...corsHeaders,
+      ...extraHeaders,
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const origin = request.headers.get("Origin");
+    const corsHeaders = buildCorsHeaders(origin);
+
+    // Reject unauthorized browser cross-origin requests
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      return jsonError("Forbidden origin", 403, corsHeaders);
+    }
+
     // Handle CORS preflight
     if (request.method === "OPTIONS") {
       return new Response(null, {
+        status: 204,
         headers: {
-          "Access-Control-Allow-Origin": "*",
+          ...corsHeaders,
           "Access-Control-Allow-Methods": "POST, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type",
           "Access-Control-Max-Age": "86400",
@@ -84,24 +152,59 @@ export default {
 
     const url = new URL(request.url);
     if (url.pathname !== "/api/chat" && url.pathname !== "/chat") {
-      return new Response("Not Found", { status: 404 });
+      return jsonError("Not Found", 404, corsHeaders);
     }
 
     if (request.method !== "POST") {
-      return new Response("Method Not Allowed", { status: 405 });
+      return jsonError("Method Not Allowed", 405, corsHeaders);
+    }
+
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (!checkRateLimit(clientIp)) {
+      return jsonError("Too many requests. Please wait a minute and try again.", 429, corsHeaders, {
+        "Retry-After": "60",
+      });
+    }
+
+    const contentType = (request.headers.get("Content-Type") || "").toLowerCase();
+    if (!contentType.includes("application/json")) {
+      return jsonError("Content-Type must be application/json", 415, corsHeaders);
     }
 
     const groqApiKey = env.GROQ_API_KEY?.trim();
     if (!groqApiKey) {
-      return new Response(JSON.stringify({ error: "GROQ_API_KEY not configured" }), {
-        status: 503,
-        headers: { "Content-Type": "application/json" },
-      });
+      return jsonError("AI service is temporarily unavailable", 503, corsHeaders);
     }
 
     try {
-      const data = (await request.json()) as { messages?: { role: string; content: string }[] };
-      const userMessages = Array.isArray(data.messages) ? data.messages : [];
+      const rawBody = await request.text();
+      if (rawBody.length > MAX_BODY_BYTES) {
+        return jsonError("Request payload too large", 413, corsHeaders);
+      }
+
+      const data = JSON.parse(rawBody) as { messages?: unknown };
+      if (!Array.isArray(data.messages) || data.messages.length === 0) {
+        return jsonError("messages must be a non-empty array", 400, corsHeaders);
+      }
+
+      const sanitizedMessages = data.messages
+        .slice(-MAX_MESSAGES)
+        .map((m) => {
+          if (!m || typeof m !== "object") return null;
+          const record = m as { role?: unknown; content?: unknown };
+          if (typeof record.content !== "string") return null;
+          const content = record.content.trim().slice(0, MAX_MESSAGE_CHARS);
+          if (!content) return null;
+          return {
+            role: record.role === "assistant" ? "assistant" : "user",
+            content,
+          };
+        })
+        .filter((m): m is { role: "assistant" | "user"; content: string } => m !== null);
+
+      if (sanitizedMessages.length === 0) {
+        return jsonError("No valid message content provided", 400, corsHeaders);
+      }
 
       const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
@@ -111,13 +214,7 @@ export default {
         },
         body: JSON.stringify({
           model: "qwen/qwen3.8-27b",
-          messages: [
-            { role: "system", content: SYSTEM_PROMPT },
-            ...userMessages.slice(-6).map((m) => ({
-              role: m.role === "assistant" ? "assistant" : "user",
-              content: m.content,
-            })),
-          ],
+          messages: [{ role: "system", content: SYSTEM_PROMPT }, ...sanitizedMessages],
           temperature: 0.4,
           max_tokens: 650,
           stream: true,
@@ -125,14 +222,11 @@ export default {
       });
 
       if (!groqRes.ok || !groqRes.body) {
-        const err = await groqRes.text();
-        return new Response(JSON.stringify({ error: err }), {
-          status: groqRes.status,
-          headers: {
-            "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "*",
-          },
-        });
+        return jsonError(
+          "Upstream AI provider error",
+          groqRes.status >= 500 ? 502 : 400,
+          corsHeaders,
+        );
       }
 
       // Transform SSE stream into clean plain text chunks for simple frontend consumption
@@ -174,18 +268,12 @@ export default {
       return new Response(readable, {
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
-          "Access-Control-Allow-Origin": "*",
+          "X-AI-Backend": "cloudflare-worker-groq",
+          ...corsHeaders,
         },
       });
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Internal Error";
-      return new Response(JSON.stringify({ error: message }), {
-        status: 500,
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": "*",
-        },
-      });
+    } catch {
+      return jsonError("Invalid request or internal error", 400, corsHeaders);
     }
   },
 };
