@@ -1,6 +1,5 @@
 import { memo } from "react";
 import { STATS } from "../data";
-import HlsVideo from "../components/HlsVideo";
 import DevDashboard from "../components/DevDashboard";
 import SectionBadge from "../components/ui/SectionBadge";
 
@@ -10,14 +9,10 @@ const StatsSection = memo(() => {
       aria-label="Key statistics and achievements"
       className="relative py-16 overflow-hidden"
     >
-      <div className="absolute inset-0 z-0" aria-hidden="true">
-        <HlsVideo
-          src="https://stream.mux.com/NcU3HlHeF7CUL86azTTzpy3Tlb00d6iF3BmCdFslMJYM.m3u8"
-          className="w-full h-full object-cover"
-          desaturated
-          width={1920}
-          height={1080}
-        />
+      <div
+        className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_60%)]"
+        aria-hidden="true"
+      >
         <div className="absolute inset-0 bg-gradient-to-b from-black via-black/40 to-black" />
       </div>
       <div className="relative z-10 max-w-screen-xl mx-auto px-6">

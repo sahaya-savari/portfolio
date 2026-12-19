@@ -560,7 +560,7 @@ export default function RootLayout() {
         {/* Floating Social Sidebar (Desktop - Reference Image 3) */}
         <aside
           aria-label="Social and engineering channels"
-          className="fixed left-4 lg:left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3 liquid-glass px-2.5 py-4 rounded-full border border-white/15 shadow-2xl backdrop-blur-xl transition-all"
+          className="fixed left-4 xl:left-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-3 liquid-glass px-2.5 py-4 rounded-full border border-white/15 shadow-2xl backdrop-blur-xl transition-all"
         >
           <a
             href="https://github.com/sahaya-savari"
@@ -615,15 +615,17 @@ export default function RootLayout() {
         {/* Astral Preloader (Non-blocking for Lighthouse & Prerender) */}
         <AstralPreloader />
 
-        {/* Universal Floating AI Chatbot Action Button (Mobile & Desktop) */}
-        <Link
-          to="/ai"
-          className="fixed right-5 md:right-6 z-[100] w-12 h-12 sm:w-13 sm:h-13 md:w-14 md:h-14 bg-white text-black rounded-full shadow-[0_4px_24px_rgba(255,255,255,0.25)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.45)] group no-print touch-manipulation"
-          style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
-          aria-label="Ask Sahaya AI Assistant"
-        >
-          <Sparkles className="w-5 h-5 md:w-6 md:h-6 group-hover:animate-pulse text-black" />
-        </Link>
+        {/* Universal Floating AI Chatbot Action Button (desktop/tablet only; mobile uses nav/header links to prevent overlapping content) */}
+        {location.pathname !== "/ai" && (
+          <Link
+            to="/ai"
+            className="hidden md:flex fixed right-5 md:right-6 z-[100] w-12 h-12 md:w-14 md:h-14 bg-white text-black rounded-full shadow-[0_4px_24px_rgba(255,255,255,0.25)] items-center justify-center hover:scale-110 active:scale-95 transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.45)] group no-print touch-manipulation"
+            style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
+            aria-label="Ask Sahaya AI Assistant"
+          >
+            <Sparkles className="w-5 h-5 md:w-6 md:h-6 group-hover:animate-pulse text-black" />
+          </Link>
+        )}
       </div>
 
       {/* Global Modals */}

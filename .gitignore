@@ -3,6 +3,16 @@ PLAN.md
 TEMP.md
 portfolio.md
 
+# Local audit, review, and draft artifacts
+.audit-screenshots/
+PORTFOLIO_*.zip
+*_REPORT.md
+FACTUAL_CORRECTIONS.md
+PENDING_CONFIRMATIONS.md
+PROFESSIONAL_PROFILE_MASTER.md
+RESUME_DRAFT_ATS.*
+REVIEW_INDEX.md
+
 # Logs
 logs
 *.log

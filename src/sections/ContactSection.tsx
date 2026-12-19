@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { scrollToSection } from "../utils/navigation";
-import HlsVideo from "../components/HlsVideo";
 import { BorderBeam } from "../components/magicui/border-beam";
 import { CONTACT_INFO } from "../data";
 
@@ -29,7 +28,7 @@ const FAQS = [
     category: "OPPORTUNITIES",
     question: "What roles and opportunities are you currently seeking?",
     answer:
-      "I am actively seeking Summer 2027 internships, junior software engineering, backend development, and applied AI/ML engineering roles. I specialize in designing scalable backend APIs, production machine learning pipelines, and high-performance full-stack web applications.",
+      "I am open to internships, graduate opportunities, and entry-level positions across Artificial Intelligence, Machine Learning, Software Engineering, Full-Stack Development, Backend Development, and Data Science.",
   },
   {
     category: "LOCATION",
@@ -59,7 +58,7 @@ const FAQS = [
     category: "VERIFICATION",
     question: "Where can I verify your academic credentials and certifications?",
     answer:
-      "You can inspect my verified credentials on the /certifications page (including IBM Data Analyst, NIELIT, and NPTEL IIT Madras honors), test out live simulators in the /projects directory, or download my verified PDF resume directly from the top navigation bar.",
+      "You can inspect my credentials on the /certifications page (including IBM Data Analyst Professional Certificate, NIELIT, and NPTEL IIT Madras), explore live demos in the /projects directory, or download my PDF resume from the top navigation bar.",
   },
 ];
 
@@ -268,15 +267,11 @@ const ContactSection = memo(
         className="relative pt-16 pb-12 px-4 sm:px-6 md:px-8 overflow-hidden bg-black text-white"
         aria-label="Contact information and footer"
       >
-        {/* Background ambient video */}
-        <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-          <HlsVideo
-            src="https://stream.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q.m3u8"
-            className="w-full h-full object-cover opacity-40"
-            poster="https://image.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q/thumbnail.webp?time=0&width=960"
-            width={1920}
-            height={1080}
-          />
+        {/* Subtle ambient gradient backdrop (replaces defunct external Mux stream/poster returning 403/ORB) */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(16,185,129,0.07),transparent_50%)]"
+          aria-hidden="true"
+        >
           <div className="absolute inset-0 bg-gradient-to-b from-black via-black/40 to-black" />
         </div>
 

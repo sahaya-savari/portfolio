@@ -90,9 +90,9 @@ export default function ResumePage() {
               Professional Positioning
             </h2>
             <p className="text-white/90 leading-relaxed">
-              M.Sc. Artificial Intelligence student building web apps with React, TypeScript,
-              Next.js, and Python. Seeking Summer 2027 internships in software engineering, backend,
-              and applied AI.
+              M.Sc. Artificial Intelligence Student | Aspiring AI/ML Engineer and Full-Stack
+              Developer | Python, React and TypeScript. Open to internships, graduate opportunities,
+              and entry-level roles.
             </p>
           </div>
 

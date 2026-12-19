@@ -38,6 +38,24 @@
             "value": "no-cache, must-revalidate"
           }
         ]
+      },
+      {
+        "source": "sahaya_savari_resume.pdf",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "{llms.txt,llms-full.txt,robots.txt}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
       }
     ]
   }

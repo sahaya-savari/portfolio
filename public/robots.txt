@@ -1,4 +1,4 @@
-# robots.txt — sahayasavari.dev
+# robots.txt - sahayasavari.dev
 # Portfolio of Sahaya Savari F
 
 User-agent: *

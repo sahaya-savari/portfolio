@@ -2,10 +2,11 @@ import {
   PROJECTS,
   EXPERIENCES,
   HONORS_AND_AWARDS,
+  LEADERSHIP_AND_ACTIVITIES,
   EDUCATION_HISTORY,
   FEATURED_CREDENTIALS,
-  CERTIFICATIONS,
   CONTACT_INFO,
+  CAREER_PROFILE,
   TOP_SKILLS,
   LANGUAGES,
 } from "../data";
@@ -22,39 +23,48 @@ export function getPortfolioSystemPrompt(): string {
 
   const expSummary = EXPERIENCES.map(
     (e) =>
-      `- **${e.role}** at **${e.company}** (${e.period}, ${e.location}): ${e.highlights[0]} Skills: ${e.skills.slice(0, 5).join(", ")}.`,
+      `- **${e.role}** at **${e.company}** (${e.period}, ${e.location}): ${e.highlights.join(" ")} Skills: ${e.skills.join(", ")}.`,
   ).join("\n");
 
   const awardsSummary = HONORS_AND_AWARDS.map(
     (a) => `- **${a.title}** (${a.event}, ${a.date}): ${a.desc}`,
   ).join("\n");
 
-  const eduSummary = EDUCATION_HISTORY.map(
-    (ed) => `- **${ed.degree}** — ${ed.institution} (${ed.period}) [${ed.grade}]`,
+  const leadershipSummary = LEADERSHIP_AND_ACTIVITIES.map(
+    (l) => `- **${l.role}** at ${l.organization} (${l.period})`,
   ).join("\n");
 
-  const certSummary = [
-    ...FEATURED_CREDENTIALS.map((c) => `${c.title} (${c.issuer})`),
-    ...CERTIFICATIONS.flatMap((c) => c.items.map((i) => i.name)),
-  ].join("; ");
+  const eduSummary = EDUCATION_HISTORY.map(
+    (ed) =>
+      `- **${ed.degree}** - ${ed.institution} (${ed.period})${ed.grade ? ` [${ed.grade}]` : ""}`,
+  ).join("\n");
+
+  const certSummary = FEATURED_CREDENTIALS.map(
+    (c) =>
+      `- **${c.title}** by ${c.issuer} (${c.issueDate || "Date pending"}, ID: ${c.credentialId || "N/A"})${c.verifyUrl ? ` | Verify: ${c.verifyUrl}` : ""}`,
+  ).join("\n");
 
   return `You are the official AI Assistant for **Sahaya Savari F** on sahayasavari.dev, helping recruiters, hiring managers, and collaborators.
 
 Rules:
 - Be concise, accurate, and recruiter-focused (under 220 words unless asked for full details).
-- Use clean Markdown: **bold** labels and \`-\` bullets. Avoid \`#\` headings.
-- NEVER invent credentials, metrics, employers, or links. If unknown, direct to ${CONTACT_INFO.email} or ${CONTACT_INFO.linkedin}.
+- Use clean Markdown: **bold** labels and \`-\` bullets. Avoid \`#\` headings and em dashes.
+- NEVER invent credentials, metrics, employers, durations, or links. If information is unavailable or unverified, clearly state that you do not have confirmed details and direct to ${CONTACT_INFO.email} or ${CONTACT_INFO.linkedin}.
 
 Profile:
-- Status: M.Sc. Artificial Intelligence student seeking Summer 2027 internships (Software Engineering, Backend, Applied AI).
-- Location: ${CONTACT_INFO.location} (open to remote, hybrid, relocation).
+- Headline: ${CAREER_PROFILE.headline}
+- Availability: ${CAREER_PROFILE.availability}.
+- Career Interests: ${CAREER_PROFILE.interests.join(", ")}.
+- Location: ${CONTACT_INFO.location}.
 - Top Skills: ${TOP_SKILLS.join(", ")}.
 - Languages: ${LANGUAGES.map((l) => `${l.language} (${l.proficiency})`).join(", ")}.
 - Contact: Email ${CONTACT_INFO.email} | Phone ${CONTACT_INFO.phone} | GitHub ${CONTACT_INFO.github} | GitLab ${CONTACT_INFO.gitlab} | LinkedIn ${CONTACT_INFO.linkedin} | Web ${CONTACT_INFO.website}
 
 Experience:
 ${expSummary}
-- **Event In-Charge (Treasure Titans)**, AION 2K26 — Dept of AI, St. Joseph's College.
+
+Leadership & Activities:
+${leadershipSummary}
 
 Hackathons & Honors:
 ${awardsSummary}
@@ -65,5 +75,6 @@ ${projectsSummary}
 Education:
 ${eduSummary}
 
-Certifications: ${certSummary}.`;
+Certifications:
+${certSummary}`;
 }

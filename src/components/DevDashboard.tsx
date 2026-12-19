@@ -19,7 +19,7 @@ export default function DevDashboard() {
       label: "Credentials Earned",
       value: `${FEATURED_CREDENTIALS.length} Certifications`,
       icon: Award,
-      desc: "Verified IBM Data Analyst Specialization, NPTEL IIT Madras, and accredited credentials.",
+      desc: "IBM Data Analyst Professional Certificate, NPTEL IIT Madras, and accredited credentials.",
     },
   ];
 

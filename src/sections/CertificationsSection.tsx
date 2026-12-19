@@ -101,7 +101,7 @@ const CertificationsSection = memo(() => {
                         </span>
                         <span className="text-xs font-mono font-medium text-white/80 truncate">
                           {cred.issuer.includes("IBM")
-                            ? "IBM Specialization"
+                            ? "IBM Professional Certificate"
                             : cred.issuer.includes("NIELIT")
                               ? "NIELIT Certified"
                               : cred.issuer.includes("IIT") || cred.issuer.includes("NPTEL")
@@ -266,7 +266,7 @@ const CertificationsSection = memo(() => {
               {
                 year: "2024",
                 title: "Data Analytics",
-                desc: "Completed IBM Data Analyst Specialization, mastering SQL, Pandas, and visualization.",
+                desc: "Completed IBM Data Analyst Professional Certificate, mastering SQL, Pandas, and visualization.",
               },
               {
                 year: "2024",

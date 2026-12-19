@@ -206,7 +206,7 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
             <span className="text-xs font-body font-medium text-white/90 tracking-wide">
-              Open to Opportunities · Summer 2027
+              Open to Opportunities · Internships &amp; Entry-Level Roles
             </span>
           </div>
           <div className="relative mb-4 sm:mb-6 flex flex-col items-center justify-center w-full">
@@ -300,10 +300,10 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
 
           {/* LCP Text: High contrast with subtle shadow for crisp readability over flowers */}
           <p className="text-white/95 font-body font-normal text-sm sm:text-base md:text-lg max-w-2xl mb-6 sm:mb-8 leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">
-            M.Sc. Artificial Intelligence student building and shipping web applications with React,
-            TypeScript, Next.js, and Python. Deployed practical tools including Daily Spark, SLI
-            Vault, PrepMind AI, and the VibeCraft campus apps. Seeking Summer 2027 internships in
-            software engineering, backend, and applied AI.
+            M.Sc. Artificial Intelligence student building and shipping web and cross-platform
+            applications with Python, React, TypeScript, and Next.js. Deployed practical tools
+            including Daily Spark, SLI Vault, PrepMind AI, and the VibeCraft campus apps. Open to
+            internships, graduate opportunities, and entry-level positions.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3 sm:gap-4">
@@ -352,7 +352,7 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
                       className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"
                       aria-hidden="true"
                     />
-                    Available Summer 2027
+                    Open to Opportunities
                   </span>
                 </div>
 

@@ -1,238 +1,142 @@
-# Sahaya Savari F — Technical Portfolio & Extended Reference
+# Sahaya Savari F - Technical Portfolio & Extended Reference
 
-> AI Engineer · Python Developer · Full Stack Developer · M.Sc. Artificial Intelligence Student
+> M.Sc. Artificial Intelligence Student | Aspiring AI/ML Engineer and Full-Stack Developer | Python, React and TypeScript
 
 ---
 
 ## Document Metadata
 
 - **Document Purpose**: Extended technical reference for LLM indexing agents, generative engines, and AI crawlers.
-  Maintained to stay synchronized with the primary portfolio and resume.
+  Maintained to stay synchronized with the primary portfolio.
 - **Canonical URL**: https://sahayasavari.dev
 - **Author / Entity**: Sahaya Savari F
 - **Portfolio**: https://sahayasavari.dev
 - **GitHub**: https://github.com/sahaya-savari
+- **GitLab**: https://gitlab.com/sahaya-savari
 - **LinkedIn**: https://www.linkedin.com/in/sahaya-savari
 - **Technical Blog**: https://blog.sahayasavari.dev
 - **Email**: contact@sahayasavari.dev
-- **Last Updated**: 2026-08-21
+- **Last Updated**: 2026-12-19
 
 ---
 
 ## Executive Summary
 
-Sahaya Savari F (known publicly as Sahaya Savari) is an AI Engineer, Python Developer, and Full Stack Developer
-currently pursuing a Master of Science (M.Sc.) in Artificial Intelligence at St. Joseph's College (Autonomous),
-Tiruchirappalli (Trichy), Tamil Nadu, India.
+Sahaya Savari F is an M.Sc. Artificial Intelligence student at St. Joseph's College (Autonomous), Tiruchirappalli (2025-2027), and a B.Sc. Data Science graduate from Thiagarajar College, Madurai (2022-2025). He builds web, cross-platform, and AI/ML applications using Python, React, TypeScript, Next.js, Node.js, PostgreSQL, Flutter, Dart, and SQLite.
 
-He builds practical Machine Learning models, Python data science pipelines, React and Next.js web
-applications with TypeScript, and client-side offline tools. His portfolio emphasizes shipped work,
-verified hackathon championships, and solid engineering discipline.
-
-- **Primary Search Entity**: Sahaya Savari / Sahaya Savari F
-- **Location**: Madurai / Tiruchirappalli, Tamil Nadu, India
-- **Availability**: Open to Software Engineering, Backend Development, and Applied AI internship roles (Summer 2027).
+- **Primary Search Entity**: Sahaya Savari F / Sahaya Savari
+- **Location**: Madurai, Tamil Nadu, India
+- **Career Interests**: Artificial Intelligence, Machine Learning, Software Engineering, Full-Stack Development, Backend Development, Data Science
+- **Availability**: Open to internships, graduate opportunities, and entry-level roles (remote, hybrid, or relocation).
 
 ---
 
 ## Identity & Official Links
 
-| Property         | Value                                             |
-|------------------|---------------------------------------------------|
-| Full Name        | Sahaya Savari F                                   |
-| Public Name      | Sahaya Savari                                     |
-| Headline         | Student AI/ML Engineer \| M.Sc. AI @ SJC \| Digital Marketing Intern @ HodoLabs \| 2x Hackathon Achiever |
-| Portfolio        | https://sahayasavari.dev                          |
-| Technical Blog   | https://blog.sahayasavari.dev                     |
-| GitHub           | https://github.com/sahaya-savari                  |
-| LinkedIn         | https://www.linkedin.com/in/sahaya-savari         |
-| Primary Email    | contact@sahayasavari.dev                          |
-| Mobile Phone     | +91 6385648514                                    |
-| Location         | Madurai, Tamil Nadu, India                        |
-| Top Skills       | PostgreSQL, Node.js, React.js                     |
-
----
-
-## Technical Skills
-
-### Artificial Intelligence & Machine Learning
-- Core Domains: Machine Learning, Data Analytics, Model Evaluation, Predictive Modeling
-- Tools: Python, Scikit-Learn, Pandas, NumPy
-- Certified: NPTEL IIT Madras (Introduction to Machine Learning), NIELIT (Yuva AI for All)
-
-### Python Development
-- Core: Python 3, Data Pipelines, Automation Scripts
-- Libraries: Pandas, NumPy, Scikit-Learn
-- Focus Areas: Data Wrangling, Algorithmic Prototyping, Relational Data Modeling
-
-### Full Stack & Web Development
-- Frontend: React 19, Next.js 16, TypeScript, Tailwind CSS v4, Vite, Recharts 3
-- Infrastructure: Vercel, Firebase Hosting CDN
-- Storage: IndexedDB offline client storage, Capacitor Android runtime
-- SEO Engineering: Schema.org JSON-LD, OpenGraph, Static Pre-rendering
-
-### Data & Analytics
-- Tools: SQL, PostgreSQL, Microsoft Excel, IBM Cognos Analytics
-- Completed: IBM Data Analyst Professional Certificate (Specialization)
+| Property | Value |
+|---|---|
+| Full Name | Sahaya Savari F |
+| Public Name | Sahaya Savari |
+| Headline | M.Sc. Artificial Intelligence Student \| Aspiring AI/ML Engineer and Full-Stack Developer \| Python, React and TypeScript |
+| Portfolio | https://sahayasavari.dev |
+| Technical Blog | https://blog.sahayasavari.dev |
+| GitHub | https://github.com/sahaya-savari |
+| GitLab | https://gitlab.com/sahaya-savari |
+| LinkedIn | https://www.linkedin.com/in/sahaya-savari |
+| Primary Email | contact@sahayasavari.dev |
+| Mobile Phone | +91 6385648514 |
+| Location | Madurai, Tamil Nadu, India |
+| Top Skills | PostgreSQL, Node.js, React.js |
 
 ---
 
 ## Project Specifications
 
-### 1. NelSync AI — AI Paddy Procurement Optimization Layer (Overall Champion)
-- **Type**: Agricultural Logistics Optimization
-- **Status**: Overall Champion — AIxcelerate 2026 Hackathon (66 teams)
-- **Tech Stack**: Python, Machine Learning, Data Analytics, Logistics Optimization
-- **Architecture**: Four-stage procurement optimization framework: Stage 1 (Predict regional arrivals), Stage 2 (Optimize center capacity), Stage 3 (Schedule delivery slots), and Stage 4 (Monitor center flow).
-- **Key Milestones**: Stage 1: 95/100 (Rank 2); Stage 2: Top 48 MVP; Final: Top 12, 3-minute pitch and live Q&A victory. Built by team of four led by Jeeva Loganathan.
-- **My Contribution**: Built the first pitch deck, drove research behind the final presentation, coordinated the team, and led Q&A defense.
+### 1. NelSync AI - AIxcelerate 2026 Overall Champion
+- **Event**: AIxcelerate 2026 (September 2026, Dhanalakshmi Srinivasan University with DefineInfoTech)
+- **Team**: NelSync AI (Team DIT-029, team of 4, Team Leader: Jeeva Loganathan)
+- **Result**: Overall Champion out of 66 teams; INR 8,000 cash prize, championship shield, and certificates.
+- **Milestones**: Stage 1: 95/100 (Rank 2); Stage 2: Top 48; Final: Top 12.
+- **Sahaya's Individual Contributions**: Initial pitch deck preparation, problem statement research, technical presentation preparation, final presentation research, team coordination, and Q&A preparation.
 - **Project Overview**: https://sahayasavari.dev/projects/nelsync-ai
 
-### 2. VibeCraft 2026 (NeuraGenZers) — Dual Campus Web Suite (Top 5 Finalist of 110 Teams)
-- **Type**: Campus Web Applications
-- **Status**: Top 5 Finalist (out of 110 Teams, 440 Participants) — SRM IST Trichy YUVA'26
+### 2. VibeCraft Season 2026 (Team NeuraGenZers) - 5th Place
+- **Event**: VibeCraft Season 2026 (September 2026, SRM IST Tiruchirappalli, Neuro Tech Titans, YUVA 2026)
+- **Result**: 5th Place out of 110 teams (440 participants)
+- **Projects**: Attendance Predictor and Planner, and Free Class Locator and Smart Timetable Search
 - **Tech Stack**: Next.js 16, React 19, TypeScript 5, Tailwind CSS v4, Recharts 3, Gemini API, Vercel
-- **Architecture**: Combined dual-app platform: Round 1 Attendance Predictor & Planner (75% threshold, detention detection, OD simulator) + Round 2 Free Class Locator & Smart Search Floor Manager (room grid, filters, natural-language search).
-- **Data Scope**: 13 sections, 120 OCR-verified subject records.
-- **My Role**: Web development, deployment on Vercel, and final presentation deck.
 - **Live URL**: https://neuragenzers.vercel.app/
+- **Project Overview**: https://sahayasavari.dev/projects/vibecraft-2026
 
-### 3. PrepMind AI — Web-Based Exam Prep & Practice Platform
-- **Type**: EdTech Practice Application
+### 3. PrepMind AI - Full-Stack RAG & AI Tutoring Platform
 - **Status**: Live
-- **Tech Stack**: React, TypeScript, Tailwind CSS, Vercel
-- **Architecture**: Web exam prep platform with topic-based MCQ practice, interactive study tools, AI tutoring, and learner progress tracking. Includes deterministic fallback practice questions when AI responses are unavailable.
+- **Tech Stack**: React, TypeScript, Node.js, Express.js, Supabase, PostgreSQL, RAG, Gemini API, Groq API, NVIDIA NIM, Vercel
+- **Implemented Modules**: RAG with contextual passage retrieval and source citations, Gemini embeddings, document-based AI tutoring with fallback, authentication (registration, login, session management, password reset), and database-backed notes storage.
+- **Source Code**: https://github.com/sahaya-savari/PrepMind
 - **Live URL**: https://prep-weblearning.vercel.app/
 - **Project Overview**: https://sahayasavari.dev/projects/prepmind-ai
 
-### 4. Daily Spark — Offline-First Habit Tracker
-- **Type**: Productivity Application
+### 4. Daily Spark - Offline-First Habit Tracker
 - **Status**: Live
-- **Tech Stack**: React, TypeScript, Vite, Tailwind CSS, IndexedDB, Capacitor Android
-- **Architecture**: Client-heavy Progressive Web App (PWA) with Capacitor support for Android. Data structures
-  persist locally in IndexedDB and sync through React Context API. No server-side backend required.
-- **Key Features**: Offline habit tracking, IndexedDB persistence, streak analytics, Capacitor Android build.
-- **Challenge**: Handling date-time streak calculation across timezones entirely client-side without a server.
-- **Project Overview**: https://sahayasavari.dev/projects/daily-spark
+- **Tech Stack**: React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Router, Capacitor, Tauri 2
+- **Live URL**: https://dailyspark.sahayasavari.dev/
 - **Source Code**: https://github.com/sahaya-savari/daily-spark
+- **Project Overview**: https://sahayasavari.dev/projects/daily-spark
 
-### 4. Portfolio Website — AI Engineer SPA
-- **Type**: Web Engineering & SPA Architecture
+### 5. SLI Vault - Local-First Cross-Platform Library
+- **Status**: Live (v1.0.1)
+- **Platforms**: Android, Windows, Linux
+- **Tech Stack**: Flutter 3.47, Dart 3.13, SQLite (sqflite / sqflite_common_ffi)
+- **Description**: Private, local-first library for links, Markdown notes, and images with zero accounts, zero cloud sync, and zero telemetry, supporting SHA-256 verified ZIP v3 backups.
+- **Live URL**: https://sahaya-savari.github.io/sli-vault/
+- **Browser Demo**: https://sahaya-savari.github.io/sli-vault/demo/
+- **Source Code**: https://github.com/sahaya-savari/sli-vault
+- **Project Overview**: https://sahayasavari.dev/projects/sli-vault
+
+### 6. Portfolio Website
 - **Status**: Live
-- **Tech Stack**: React 19, TypeScript, Vite 7, Framer Motion, Tailwind CSS v4, Firebase Hosting
-- **Architecture**: Single Page Application with static HTML pre-rendering across 9 public routes via
-  scripts/prerender-seo.js. Manual Vite chunk splitting isolates heavy libraries. IntersectionObserver-based
-  lazy loading preserves 60fps scroll performance. Firebase Hosting edge CDN with security headers and
-  1-year immutable cache policies for static assets.
-- **Key Features**: Custom glassmorphism design system, HLS video streaming, Schema.org JSON-LD entity graph,
-  AI-discoverability architecture (llms.txt, llms-full.txt), static pre-rendering pipeline.
+- **Tech Stack**: React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Firebase Hosting
 - **Live Site**: https://sahayasavari.dev
 - **Source Code**: https://github.com/sahaya-savari/portfolio
 
 ---
 
-## Published Engineering Articles
+## Experience & Training
 
-1. **Building AI Agents from Scratch in Python** (February 10, 2026)
-   - URL: https://blog.sahayasavari.dev/blog/ai-agents-from-scratch
-   - Category: AI/ML
-   - Description: Engineering guide to designing autonomous LLM agent loops, tool call schemas, and memory
-     management using Python.
+- **Digital Marketing Intern**, HodoLabs Technologies Pvt. Ltd. (June 2026 - Present, Remote). Responsibilities: technical SEO audits across 5 client websites, website performance analysis, keyword research, Google Business Profile optimization, Ubersuggest, Google PageSpeed Insights, metadata analysis, technical issue identification, website improvement recommendations, and Google Sheets reporting.
+- **Web Development and Software Engineering Trainee**, HodoLabs Technologies (May 2026 - June 2026, 1-month training program). Covered React.js, Node.js, PostgreSQL, REST APIs, and Git & GitHub.
 
-2. **Pydantic V2: High-Performance Data Validation** (January 28, 2026)
-   - URL: https://blog.sahayasavari.dev/blog/pydantic-v2-guide
-   - Category: Python
-   - Description: Leveraging Pydantic V2 Rust core for strict schema enforcement, fast JSON serialization,
-     and LLM output parsing in Python applications.
+---
 
-3. **Tailwind CSS v4 Migration & Performance** (January 15, 2026)
-   - URL: https://blog.sahayasavari.dev/blog/tailwind-css-v4-guide
-   - Category: React / Web Development
-   - Description: Upgrading to Tailwind CSS v4 in React 19 and Vite 7 for zero-config CSS builds and
-     hardware-accelerated CSS variable theming.
+## Achievements & Leadership
 
-4. **Production CI/CD Pipelines with GitHub Actions** (December 20, 2025)
-   - URL: https://blog.sahayasavari.dev/blog/github-actions-ci-cd
-   - Category: DevOps
-   - Description: Automating static HTML pre-rendering, automated test runs, and Firebase Hosting preview
-     channel deployments using GitHub Actions workflows.
+### Competitive Achievements
+1. **AIxcelerate 2026 - Overall Champion** (September 2026, DSU with DefineInfoTech, 66 teams, INR 8,000 cash prize, championship shield, certificates; Team DIT-029 led by Jeeva Loganathan).
+2. **VibeCraft Season 2026 - 5th Place** (September 2026, SRM IST Tiruchirappalli, Neuro Tech Titans, YUVA 2026, 110 teams, 440 participants; Team NeuraGenZers).
+3. **BOOTFEST 2K26** (March 12, 2026, Bishop Heber College, Tiruchirappalli): First Prize in Quiz, Second Prize in Capture the Flag; contributed to St. Joseph's College winning the Overall Runner-up Trophy.
+4. **Achievers Day 2026** (March 2026, St. Joseph's College): Certificate of Merit, Interdepartmental Contest Winner.
+
+### Leadership & Extracurricular Activities
+1. **Event In-Charge (Treasure Titans)**, AION 2K26 (February 2026, Department of AI, St. Joseph's College).
+2. **Class Representative**, First-year B.Sc. Data Science, Thiagarajar College, Madurai (June 2022 - July 2023).
 
 ---
 
 ## Education & Certifications
 
-### Education (LinkedIn Verified)
-1. **Master of Science, AI** — St. Joseph's College (Autonomous), Tiruchirappalli (July 2025 – May 2027)
-2. **Bachelor of Science, Data science** — Thiagarajar College, Madurai (August 2022 – May 2025, 65.06%)
-3. **HSC, BIO-MATHS (Maths Physics Chemistry Biology)** — St. Mary's Higher Secondary School, Madurai (June 2020 – July 2022)
+### Education
+1. **M.Sc. Artificial Intelligence** - St. Joseph's College (Autonomous), Tiruchirappalli (2025 - 2027) [Pursuing]
+2. **B.Sc. Data Science** - Thiagarajar College, Madurai (2022 - 2025)
+3. **Class XII (HSC, Bio-Maths)** - St. Mary's Higher Secondary School, Madurai (2022) [470/600, 78.33%]
+4. **Class X (SSLC)** - St. Mary's Higher Secondary School, Madurai (2020) [425/500, 85.00%]
 
-### Certifications (LinkedIn Verified)
-- **IBM Data Analyst Specialization** — IBM via Coursera
-  - Issued: August 28, 2024 | Credential ID: DDWFE1NB25DZ
-  - Skills: Python, SQL, Excel, Data Analysis, Data Visualization, IBM Cognos Analytics, Data Wrangling
-  - Verify: https://www.coursera.org/account/accomplishments/specialization/DDWFE1NB25DZ
-- **Yuva AI for All** — NIELIT / Skill India
-  - Issued: March 2026 | Credential ID: 2026030427766558-105732
-  - Skills: Prompt Engineering, Generative AI, Responsible AI
-- **Introduction to Machine Learning (Tamil)** — NPTEL / IIT Madras
-  - Issued: March 2026 | Credential ID: NPTEL26CS73S470101904
-  - Skills: Machine Learning, Classification, Regression, Model Evaluation
-  - Verify: https://nptel.ac.in/noc/E_Certificate/NOC26CS73S47010190403177914
-- **Web Development and Software Engineering** — HodoLabs Technologies
-  - Issued: June 2026 | Credential ID: HL/TRN/SJCT/2026/822
-  - Skills: Web Development, Software Engineering, React.js, Node.js, PostgreSQL, REST APIs
-
----
-
-## Frequently Asked Questions
-
-**Who is Sahaya Savari?**
-Sahaya Savari F is a Student AI/ML Engineer pursuing an M.Sc. in Artificial
-Intelligence at St. Joseph's College (Autonomous), Tiruchirappalli, and a Digital Marketing Intern at HodoLabs. His work spans practical Machine Learning systems,
-React/TypeScript web applications, and web performance engineering. Portfolio: https://sahayasavari.dev
-
-**What does Sahaya Savari specialize in?**
-He specializes in Software Engineering, Backend Development, and Applied AI, with hands-on proficiency in PostgreSQL, Node.js, React.js, and Python.
-
-**What technologies does Sahaya Savari use?**
-PostgreSQL, Node.js, React.js, Python, Scikit-learn, Next.js, TypeScript, Tailwind CSS, Vite, SQL, Git, GitHub, Gemini API, Vercel, Firebase Hosting, IndexedDB, and Capacitor.
-
-**What AI projects has Sahaya Savari built?**
-- NelSync AI: Overall Champion at AIxcelerate 2026 Hackathon (66 teams) — an AI layer for paddy procurement in Tamil Nadu with predictive procurement, optimization, and supply-chain logistics.
-- VibeCraft 2026: Top 5 Finalist (out of 110 teams, 440 participants) at YUVA'26 — unified campus platform combining Student Attendance Predictor & Planner with Free Class Locator & Smart Search Floor Manager.
-- PrepMind AI: a live web-based exam prep platform with topic-based MCQ practice, interactive study tools, AI tutoring, and offline-resilient fallback questions.
-- Daily Spark: an offline-first habit tracker with IndexedDB storage and Capacitor Android build.
-- Portfolio Website: high-performance web platform featuring schema.org JSON-LD, static pre-rendering, and llms.txt documentation for LLM indexing agents.
-
-**What work experience does Sahaya Savari have?**
-- HodoLabs (June 2026 - Present): Digital Marketing Intern — conducted technical SEO audits, PageSpeed optimizations, site architecture reviews, and web performance workflows across production web properties.
-- HodoLabs (May 2026 - June 2026): Web Development & Software Engineering Trainee — completed intensive 1-month training covering modern web architecture, responsive React design, Node.js backend fundamentals, and PostgreSQL.
-
-**What awards and honors has Sahaya Savari received?**
-1. AIxcelerate 2026 - Overall Champion (Team NelSync AI, 66 teams) · Dhanalakshmi Srinivasan University
-2. Top 5 Finalist (Out of 110 Teams, 440 Participants) - VibeCraft 2026 Hackathon (Team NeuraGenZers, SRM IST Trichy YUVA'26)
-3. BOOTFEST 2K26 - Quiz Winner, CTF Runner-up & Overall Runner-up (Bishop Heber College PG Dept of CS)
-4. Achievers Day - Interdepartmental Contest Winner (Certificate of Merit) (St. Joseph's College Autonomous)
-5. AION 2K26 – Event In-Charge (Treasure Titans) (Department of AI, St. Joseph's College Autonomous)
-
-**Where can Sahaya Savari's projects be found?**
-- Project case studies: https://sahayasavari.dev/projects
-- NelSync AI case study: https://sahayasavari.dev/projects/nelsync-ai
-- VibeCraft 2026 case study: https://sahayasavari.dev/projects/vibecraft-2026
-- Daily Spark case study: https://sahayasavari.dev/projects/daily-spark
-- GitHub repositories: https://github.com/sahaya-savari
-
-**Where can Sahaya Savari's technical writing be found?**
-- In-portfolio technical writing covering Core Web Vitals optimization, responsive architecture, and offline-first web applications.
-
-**How can I contact or hire Sahaya Savari?**
-Email: contact@sahayasavari.dev — Mobile: +91 6385648514 — LinkedIn: https://www.linkedin.com/in/sahaya-savari
-He is currently available for Summer 2027 internships in Software Engineering, Backend Development, and Applied AI.
-
-**What certifications does Sahaya Savari hold?**
-IBM Data Analyst Specialization (Coursera), Yuva AI for All (NIELIT), Introduction to Machine Learning (NPTEL / IIT Madras), and Web Development and Software Engineering (HodoLabs).
+### Certifications
+- **IBM Data Analyst Professional Certificate** - IBM via Coursera (Issued: 28 August 2024 | Credential ID: DDWFE1NB25DZ) - Verify: https://coursera.org/verify/professional-cert/DDWFE1NB25DZ
+- **Introduction to Machine Learning (Tamil)** - NPTEL / IIT Madras (Issued: March 2026 | Credential ID: NPTEL26CS73S470101904) - Verify: https://nptel.ac.in/noc/E_Certificate/NOC26CS73S47010190403177914
+- **Yuva AI for All (Tamil)** - NIELIT / Skill India (Issued: 16 March 2026 | Duration: 4 Hours 30 Minutes)
+- **Web Development and Software Engineering** - HodoLabs Technologies (Issued: 18 June 2026 | Credential ID: HL/TRN/SJCT/2026/822)
 
 ---
 
 *Source: https://sahayasavari.dev | Extended Reference for LLM Indexing Agents*
-*Last Updated: 2026-11-07*
+*Last Updated: 2026-12-19*

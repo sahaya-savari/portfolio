@@ -7,7 +7,7 @@ export const Route = createFileRoute("/recruiter")({
     buildSeoHead({
       title: "Recruiter Summary & Technical Profile | Sahaya Savari",
       description:
-        "ATS-friendly recruiter summary for Sahaya Savari F, a Student AI/ML Engineer and M.Sc. Artificial Intelligence student seeking Summer 2027 internships in software engineering, backend, and applied AI.",
+        "ATS-friendly recruiter summary for Sahaya Savari F, M.Sc. Artificial Intelligence student and AI/ML and Full-Stack Developer open to internships, graduate opportunities, and entry-level roles.",
       url: `${SITE_URL}/recruiter`,
     }),
   component: RecruiterMode,

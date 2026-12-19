@@ -1,8 +1,9 @@
 export const SITE_URL = "https://sahayasavari.dev";
-export const SITE_NAME = "Sahaya Savari";
-export const DEFAULT_TITLE = "Sahaya Savari F | Student AI/ML Engineer";
+export const SITE_NAME = "Sahaya Savari F";
+export const DEFAULT_TITLE =
+  "Sahaya Savari F | M.Sc. Artificial Intelligence Student | AI/ML and Full-Stack Developer";
 export const DEFAULT_DESCRIPTION =
-  "M.Sc. AI student building and shipping web apps with React, TypeScript, Next.js and Python. Seeking Summer 2027 internships in software engineering, backend, and applied AI.";
+  "M.Sc. Artificial Intelligence student building web and AI/ML applications with Python, React, and TypeScript. Open to internships, graduate opportunities, and entry-level positions.";
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export const personEntity = {
@@ -12,9 +13,8 @@ export const personEntity = {
   alternateName: "Sahaya Savari",
   image: `${SITE_URL}/profile.jpg`,
   url: SITE_URL,
-  jobTitle: "Student AI/ML Engineer",
-  description:
-    "M.Sc. AI student building and shipping web apps with React, TypeScript, Next.js and Python. Seeking Summer 2027 internships in software engineering, backend, and applied AI.",
+  jobTitle: "M.Sc. Artificial Intelligence Student | AI/ML and Full-Stack Developer",
+  description: DEFAULT_DESCRIPTION,
   email: "contact@sahayasavari.dev",
   telephone: "+91-6385648514",
   // Current student affiliation - not alumniOf as degree is ongoing

@@ -32,47 +32,50 @@ export default function RecruiterMode() {
 
   const handleCopyAts = () => {
     const atsText = [
-      "# Sahaya Savari F - Student AI/ML Engineer",
+      `# ${CONTACT_INFO.name} - ${CONTACT_INFO.headline}`,
       `Email: ${CONTACT_INFO.primaryEmail} | Phone: ${CONTACT_INFO.phone} | Portfolio: ${CONTACT_INFO.website} | GitHub: ${CONTACT_INFO.github} | LinkedIn: ${CONTACT_INFO.linkedin}`,
-      "Availability: Summer 2027 | Target Roles: Software Engineering, Backend Development, Applied AI | Location: Madurai, Tamil Nadu, India (Open to Remote / Relocation)",
+      "Availability: Open to internships, graduate opportunities, and entry-level roles (remote, hybrid, or relocation)",
+      "Career Interests: Artificial Intelligence, Machine Learning, Software Engineering, Full-Stack Development, Backend Development, Data Science",
       "",
       "## Professional Summary",
-      "M.Sc. Artificial Intelligence student at St. Joseph's College (Autonomous), Tiruchirappalli, and B.Sc. Data science graduate from Thiagarajar College, Madurai. Digital Marketing Intern at HodoLabs with practical expertise in technical SEO, PageSpeed optimization, and web architecture. 2x Hackathon achiever (Overall Champion out of 66 teams at AIxcelerate 2026, Top 5 Finalist out of 110 teams at VibeCraft 2026). Strong hands-on foundation across PostgreSQL, Node.js, React.js, Python, and Machine Learning.",
+      "M.Sc. Artificial Intelligence student at St. Joseph's College (Autonomous), Tiruchirappalli (2025-2027), and B.Sc. Data Science graduate from Thiagarajar College, Madurai (2022-2025). Remote Digital Marketing Intern at HodoLabs Technologies Pvt. Ltd. conducting technical SEO audits across 5 client websites, following a 1-month Web Development and Software Engineering training program. Part of winning teams at AIxcelerate 2026 (Overall Champion, 66 teams, INR 8,000) and VibeCraft Season 2026 (5th Place, 110 teams).",
       "",
       "## Top Skills & Competencies",
-      `- Top Verified Skills: ${TOP_SKILLS.join(", ")}`,
-      `- Languages: Python, TypeScript, JavaScript, SQL, HTML/CSS`,
-      `- AI & Machine Learning: Scikit-learn, Regression, Classification, Model Evaluation, Prompt Engineering, Data Analytics`,
-      `- Web & Backend: React.js, Next.js, Node.js, PostgreSQL, Tailwind CSS, Vite, Firebase, Vercel, REST APIs`,
+      `- Top Skills: ${TOP_SKILLS.join(", ")}`,
+      `- Programming: Python, TypeScript, JavaScript, SQL, Dart`,
+      `- AI & Data: Machine Learning, Data Analytics, Data Wrangling, Prompt Engineering`,
+      `- Web, Mobile & Backend: React.js, Next.js, Node.js, PostgreSQL, Flutter, SQLite, Tailwind CSS, Vite, Firebase, Vercel, REST APIs`,
       `- Languages Spoken: ${LANGUAGES.map((l) => `${l.language} (${l.proficiency})`).join(", ")}`,
       "",
-      "## Work Experience",
-      "- Digital Marketing Intern - HodoLabs, Madurai, Tamil Nadu, India (June 2026 – Present)",
-      "  * Conduct in-depth technical SEO audits, site architecture reviews, and PageSpeed optimizations across client web properties.",
-      "  * Analyze organic search visibility, crawlability, and conversion metrics to optimize digital acquisition funnels.",
-      "  * Manage Google Business Profiles and marketing analytics reporting.",
-      "- Web Development & Software Engineering Trainee - HodoLabs, Madurai, Tamil Nadu, India (May 2026 – June 2026)",
-      "  * Completed intensive 1-month software engineering and web development training covering modern web architecture.",
-      "  * Built responsive full-stack features with React.js, Node.js, PostgreSQL, and REST APIs with Git version control.",
+      "## Work Experience & Training",
+      "- Digital Marketing Intern - HodoLabs Technologies Pvt. Ltd., Remote (June 2026 - Present)",
+      "  * Technical SEO audits, website performance analysis, keyword research, Google Business Profile optimization, Ubersuggest, Google PageSpeed Insights, metadata analysis, and Google Sheets reporting across 5 client websites.",
+      "- Web Development and Software Engineering Trainee - HodoLabs Technologies, Remote (May 2026 - June 2026)",
+      "  * Completed a 1-month training program covering React.js, Node.js, PostgreSQL, REST APIs, and Git & GitHub.",
       "",
-      "## Top Projects",
-      "- NelSync AI: Overall Champion at AIxcelerate 2026 Hackathon (66 teams). 4-stage AI optimization layer for paddy procurement in Tamil Nadu: predict, optimize, schedule, monitor.",
-      "- VibeCraft 2026 (NeuraGenZers): Top 5 Finalist (out of 110 teams) at SRM IST Trichy YUVA'26. Dual campus web suite: Attendance Predictor & Smart Room Locator.",
-      "- PrepMind AI: Live web-based exam prep platform with topic-based MCQ practice, interactive study tools, AI tutoring, and fallback question banks.",
-      "- Daily Spark: Offline-first PWA habit tracker built with React, TypeScript, and IndexedDB with Capacitor Android support.",
-      "- Portfolio Website: High-performance SPA with sub-second TTI, manual Vite chunk splitting, and WCAG AA accessibility.",
+      "## Projects",
+      "- NelSync AI: Team NelSync AI (DIT-029, led by Jeeva Loganathan) won Overall Champion (66 teams, INR 8,000) at AIxcelerate 2026. Contributed pitch deck, problem research, presentation prep, team coordination, and Q&A prep.",
+      "- VibeCraft Season 2026 (NeuraGenZers): 5th Place (110 teams, 440 participants, September 2026) at SRM IST Tiruchirappalli YUVA 2026. Attendance Predictor and Planner & Free Class Locator and Smart Timetable Search.",
+      "- PrepMind AI: Full-stack exam prep and AI tutoring platform implementing RAG, contextual passage retrieval, source citations, Gemini/Groq/NVIDIA NIM integrations with fallback, Node.js, Express.js, Supabase, PostgreSQL, auth, and notes storage.",
+      "- Daily Spark: Offline-first habit and streak tracker built with React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Router, Capacitor, and Tauri 2.",
+      "- SLI Vault: Local-first cross-platform library for links, Markdown notes, and images built with Flutter, Dart, and SQLite for Android, Windows, and Linux.",
+      "- Portfolio Website: High-performance SPA built with React, TypeScript, Vite, and Tailwind CSS, deployed on Firebase Hosting.",
       "",
       "## Honors & Awards",
-      "- AIxcelerate 2026 - Overall Champion (Dhanalakshmi Srinivasan University, 66 teams)",
-      "- Top 5 Finalist (Out of 110 Teams) - VibeCraft 2026 Hackathon (SRM IST Trichy)",
-      "- BOOTFEST 2K26 - Quiz Winner, CTF Runner-up & Overall Runner-up (Bishop Heber College)",
-      "- Achievers Day - Interdepartmental Contest Winner (Certificate of Merit) (St. Joseph's College)",
-      "- AION 2K26 – Event In-Charge (Treasure Titans) (St. Joseph's College)",
+      "- AIxcelerate 2026 (September 2026) - Overall Champion, Team NelSync AI (DIT-029, led by Jeeva Loganathan), 66 teams, INR 8,000",
+      "- VibeCraft Season 2026 (September 2026) - 5th Place, Team NeuraGenZers, 110 teams, 440 participants (SRM IST Tiruchirappalli)",
+      "- BOOTFEST 2K26 (March 12, 2026) - First Prize in Quiz, Second Prize in Capture the Flag; contributed to St. Joseph's College Overall Runner-up Trophy",
+      "- Achievers Day 2026 (March 2026) - Certificate of Merit, Interdepartmental Contest Winner (St. Joseph's College)",
+      "",
+      "## Leadership & Activities",
+      "- Event In-Charge (Treasure Titans) - AION 2K26 (February 2026, St. Joseph's College)",
+      "- Class Representative (First-year B.Sc. Data Science) - Thiagarajar College, Madurai (June 2022 - July 2023)",
       "",
       "## Education",
-      "- M.Sc. Artificial Intelligence (July 2025 – May 2027) - St. Joseph's College (Autonomous), Tiruchirappalli",
-      "- B.Sc. Data science (August 2022 – May 2025) - Thiagarajar College, Madurai",
-      "- HSC, BIO-MATHS (Maths Physics Chemistry Biology) (June 2020 – July 2022) - St. Mary's Higher Secondary School, Madurai",
+      "- M.Sc. Artificial Intelligence (2025 - 2027) - St. Joseph's College (Autonomous), Tiruchirappalli",
+      "- B.Sc. Data Science (2022 - 2025) - Thiagarajar College, Madurai",
+      "- Class XII (HSC, Bio-Maths) - St. Mary's Higher Secondary School, Madurai (2022, 470/600, 78.33%)",
+      "- Class X (SSLC) - St. Mary's Higher Secondary School, Madurai (2020, 425/500, 85.00%)",
     ].join("\n");
 
     navigator.clipboard.writeText(atsText);
@@ -104,7 +107,7 @@ export default function RecruiterMode() {
     <>
       <SEOHead
         title="Recruiter Summary & Technical Profile | Sahaya Savari"
-        description="ATS-friendly recruiter summary for Sahaya Savari F, a Student AI/ML Engineer and M.Sc. Artificial Intelligence student seeking Summer 2027 internships in software engineering, backend, and applied AI."
+        description="ATS-friendly recruiter summary for Sahaya Savari F, M.Sc. Artificial Intelligence student and AI/ML and Full-Stack Developer open to internships, graduate opportunities, and entry-level roles."
         url={`${SITE_URL}/recruiter`}
         schema={recruiterSchema}
       />
@@ -123,7 +126,8 @@ export default function RecruiterMode() {
               Sahaya Savari F
             </h1>
             <p className="text-lg sm:text-xl font-body text-white/70 mb-4">
-              Student AI/ML Engineer
+              M.Sc. Artificial Intelligence Student | Aspiring AI/ML Engineer &amp; Full-Stack
+              Developer
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-sm font-body text-white/60">
               <a
@@ -185,12 +189,12 @@ export default function RecruiterMode() {
           </h2>
           <p className="text-base font-body leading-relaxed text-white/80">
             M.Sc. Artificial Intelligence student at St. Joseph's College (Autonomous),
-            Tiruchirappalli, and B.Sc. Data science graduate from Thiagarajar College, Madurai.
-            Digital Marketing Intern at HodoLabs with practical expertise in technical SEO,
-            PageSpeed optimization, and web architecture. 2x Hackathon achiever (Overall Champion
-            out of 66 teams at AIxcelerate 2026, Top 5 Finalist out of 110 teams at VibeCraft 2026).
-            Strong hands-on foundation in PostgreSQL, Node.js, React.js, Python, and Machine
-            Learning.
+            Tiruchirappalli (2025-2027), and B.Sc. Data Science graduate from Thiagarajar College,
+            Madurai (2022-2025). Remote Digital Marketing Intern at HodoLabs Technologies Pvt. Ltd.
+            conducting technical SEO audits across 5 client websites, following a 1-month Web
+            Development and Software Engineering training program. Part of winning teams at
+            AIxcelerate 2026 (Overall Champion, 66 teams, INR 8,000) and VibeCraft Season 2026 (5th
+            Place, 110 teams). Open to internships, graduate opportunities, and entry-level roles.
           </p>
         </section>
 

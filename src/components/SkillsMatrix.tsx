@@ -12,7 +12,7 @@ const EVIDENCE_DATA: SkillEvidence[] = [
   {
     skill: "PostgreSQL",
     project: "NelSync AI & Relational Schemas",
-    certification: "IBM Data Analyst Specialization",
+    certification: "IBM Data Analyst Professional Certificate",
     experience: "Relational modeling & B.Sc. Data science",
   },
   {
@@ -30,7 +30,7 @@ const EVIDENCE_DATA: SkillEvidence[] = [
   {
     skill: "Python",
     project: "NelSync AI (Hackathon Champion)",
-    certification: "IBM Data Analyst Specialization",
+    certification: "IBM Data Analyst Professional Certificate",
     experience: "Data science pipelines & ML prototyping",
   },
   {
@@ -54,7 +54,7 @@ const EVIDENCE_DATA: SkillEvidence[] = [
   {
     skill: "Data Analytics",
     project: "NelSync AI (Procurement Analytics)",
-    certification: "IBM Data Analyst Specialization",
+    certification: "IBM Data Analyst Professional Certificate",
     experience: "B.Sc. Data science & analytics coursework",
   },
 ];

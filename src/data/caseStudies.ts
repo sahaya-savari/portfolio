@@ -61,33 +61,45 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     id: "prepmind-ai",
     title: "PrepMind AI",
     statusBadge: "Status: Live",
-    seoTitle: "PrepMind AI | Web-Based Exam Prep Platform | Sahaya Savari",
-    tagline: "Web-Based Exam Prep & Practice Platform",
+    seoTitle: "PrepMind AI | Full-Stack RAG & AI Tutoring Platform | Sahaya Savari",
+    tagline: "Full-Stack RAG & AI Tutoring Platform",
     image:
       "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&auto=format&fit=crop&q=80",
     overview:
-      "PrepMind AI is a web-based exam preparation platform offering topic-based multiple choice question (MCQ) practice, interactive study utilities, AI tutoring, and learner progress tracking, backed by an offline fallback question set when AI responses are unavailable.",
+      "PrepMind AI is a full-stack exam preparation platform implementing Retrieval-Augmented Generation (RAG), contextual passage retrieval, source citations, document-based AI tutoring (Google Gemini API, Groq API, and NVIDIA NIM integrations with fallback handling), authentication, and database-backed notes storage with Supabase and PostgreSQL.",
     problem:
-      "Students preparing for technical topics require structured MCQ evaluation with responsive feedback, but external AI service interruptions frequently halt online study sessions.",
+      "Students preparing for technical topics require grounded AI tutoring and structured study tools that remain usable even when external AI providers experience rate limits or downtime.",
     goals: [
-      "Deliver topic-based MCQ practice modules with clear explanations.",
-      "Provide interactive study tools and AI-assisted tutoring for concept clarification.",
-      "Track student progress and performance trends across study sessions.",
-      "Ensure practice continuity via deterministic fallback questions during AI downtime.",
+      "Implement Retrieval-Augmented Generation (RAG) with contextual passage retrieval and source citations.",
+      "Integrate multi-provider AI tutoring (Google Gemini API, Groq API, NVIDIA NIM) with fallback handling.",
+      "Provide user registration, login, session management, password reset, and database-backed notes storage.",
     ],
     solution:
-      "Built a single-page exam prep application with React and TypeScript, incorporating client-side state tracking and resilient fallback questions for uninterrupted learning.",
+      "Built a React and TypeScript frontend paired with Node.js/Express.js API routes, Supabase/PostgreSQL persistence, Gemini embeddings, and multi-provider LLM fallback handlers.",
     architecture:
-      "Single-page application built with React and TypeScript, deployed on Vercel. Features client-side state tracking for practice sessions and an integrated fallback question library when network AI calls are offline.",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+      "Modular full-stack architecture with dedicated API handlers for AI tutoring and RAG retrieval (api/ai.js, api/rag.js), React chat and authentication views (app/src/pages/Chat.tsx, app/src/context/AuthContext.tsx), and Express/Supabase persistence (server/server.js, server/db.js).",
+    techStack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "PostgreSQL",
+      "RAG",
+      "Gemini API",
+      "Groq API",
+      "NVIDIA NIM",
+      "Vercel",
+    ],
     challenges: [
-      "Designing seamless fallback handling that transitions to cached offline question sets without degrading the practice experience.",
-      "Maintaining clean responsive UI states across topic modules and quiz tracking.",
+      "Coordinating contextual retrieval, embeddings, and multi-provider AI fallback logic cleanly.",
+      "Integrating authentication sessions and database-backed notes across frontend and Express API layers.",
     ],
     lessons: [
-      "Building resilient client-side fallbacks guarantees learning continuity regardless of upstream AI API latency or rate limits.",
+      "Decoupling retrieval, LLM provider adapters, and persistence makes AI tutoring platforms resilient and maintainable.",
     ],
     demoUrl: "https://prep-weblearning.vercel.app/",
+    githubUrl: "https://github.com/sahaya-savari/PrepMind",
   },
   "daily-spark": {
     id: "daily-spark",
@@ -141,7 +153,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     solution:
       "Built a Single Page Application using React and Vite, optimizing chunk size and asset loading. Replaced traditional routing with lazy-loaded section components for immediate perceived performance.",
     architecture:
-      "Framer Motion orchestrates page-level transitions and micro-interactions. A custom pixel-canvas engine powers the background effects. HLS is used for optimized video streaming.",
+      "Framer Motion orchestrates page-level transitions and micro-interactions. A custom pixel-canvas engine powers the background effects, with static prerendering for fast initial load.",
     techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite", "Firebase Hosting"],
     challenges: [
       "Achieving 60fps glassmorphism and spring animations without causing layout thrashing on mobile devices.",

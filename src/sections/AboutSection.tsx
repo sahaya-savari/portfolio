@@ -22,8 +22,8 @@ const AboutSection = memo(({ setShowResume }: AboutSectionProps) => {
             <p>
               I am <strong>Sahaya Savari F</strong>, an M.Sc. Artificial Intelligence student at St.
               Joseph's College (Autonomous), Tiruchirappalli, with a foundation in B.Sc. Data
-              science from Thiagarajar College, Madurai, and currently a Digital Marketing Intern at
-              HodoLabs.
+              Science from Thiagarajar College, Madurai, and currently a remote Digital Marketing
+              Intern at HodoLabs Technologies Pvt. Ltd.
             </p>
             <p>
               My technical work centers on{" "}
@@ -35,7 +35,7 @@ const AboutSection = memo(({ setShowResume }: AboutSectionProps) => {
             <p>
               Whether organizing campus technical symposiums as Event In-Charge, coordinating
               multi-stage hackathon deliverables, or building applications with Python, React,
-              TypeScript, and SQL databases, I bring curiosity, rigor, and verified execution to
+              TypeScript, and SQL databases, I bring curiosity, rigor, and reliable execution to
               every team.
             </p>
           </div>
@@ -76,8 +76,8 @@ const AboutSection = memo(({ setShowResume }: AboutSectionProps) => {
                   What I'm Looking For
                 </h4>
                 <p className="text-sm font-body text-white/80 font-light">
-                  Summer 2027 internships in Software Engineering, Backend Development, and Applied
-                  AI.
+                  Internships, graduate opportunities, and entry-level roles in AI/ML, Software
+                  Engineering, Full-Stack, Backend Development, and Data Science.
                 </p>
               </div>
             </div>
@@ -126,11 +126,12 @@ const AboutSection = memo(({ setShowResume }: AboutSectionProps) => {
                   </h4>
                 </div>
                 <h5 className="font-heading font-bold text-3xl text-white leading-tight">
-                  Software Engineering, Backend &amp; Applied AI Internships
+                  AI/ML, Software Engineering &amp; Full-Stack Opportunities
                 </h5>
                 <p className="text-white/60 font-body font-light text-sm leading-relaxed">
-                  Looking for Summer 2027 internship roles focused on software engineering, backend
-                  systems, applied AI, and modern web applications.
+                  Open to internships, graduate opportunities, and entry-level roles in Artificial
+                  Intelligence, Machine Learning, Software Engineering, Full-Stack Development,
+                  Backend Development, and Data Science.
                 </p>
 
                 <div className="grid grid-cols-2 gap-4 text-xs font-mono text-white/50 border-t border-white/10 pt-4">
@@ -138,7 +139,7 @@ const AboutSection = memo(({ setShowResume }: AboutSectionProps) => {
                     <span className="text-white/60 block text-[9px] uppercase tracking-wider mb-1">
                       Availability
                     </span>
-                    <span className="text-white">Summer 2027</span>
+                    <span className="text-white">Open to Opportunities</span>
                   </div>
                   <div>
                     <span className="text-white/60 block text-[9px] uppercase tracking-wider mb-1">
