@@ -7,7 +7,7 @@ export const Route = createFileRoute("/experience")({
     buildSeoHead({
       title: "Work Experience & Hackathon Honors | Sahaya Savari F",
       description:
-        "Professional work experience, software engineering internships, technical SEO leadership at HodoLabs, and national AI hackathon championship awards of Sahaya Savari F.",
+        "Digital marketing internship, web development training, technical SEO audits at HodoLabs, and national AI hackathon awards of Sahaya Savari F.",
       url: `${SITE_URL}/experience`,
     }),
   component: ExperiencePage,

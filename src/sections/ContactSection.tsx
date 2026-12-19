@@ -18,7 +18,7 @@ import {
   Linkedin,
   Code2,
 } from "lucide-react";
-import { Link } from "@/lib/router-compat";
+import { Link, useLocation } from "@/lib/router-compat";
 import { scrollToSection } from "../utils/navigation";
 import { BorderBeam } from "../components/magicui/border-beam";
 import { CONTACT_INFO } from "../data";
@@ -68,6 +68,8 @@ interface ContactSectionProps {
 
 const ContactSection = memo(
   ({ setShowCommandPalette: _setShowCommandPalette }: ContactSectionProps) => {
+    const location = useLocation();
+    const HeadingTag = location.pathname === "/contact" ? "h1" : "h2";
     const [copiedItem, setCopiedItem] = useState<string | null>(null);
     const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -282,9 +284,9 @@ const ContactSection = memo(
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Get In Touch
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white tracking-tight mb-3">
+            <HeadingTag className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white tracking-tight mb-3">
               Contact
-            </h2>
+            </HeadingTag>
             <p className="text-white/60 font-body text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
               Looking for a dedicated developer? Let's discuss how I can contribute to your team!
             </p>

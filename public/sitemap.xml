@@ -4,7 +4,37 @@
     <loc>https://sahayasavari.dev</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-07-24</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahayasavari.dev/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahayasavari.dev/experience</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahayasavari.dev/skills</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahayasavari.dev/certifications</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sahayasavari.dev/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://sahayasavari.dev/projects</loc>

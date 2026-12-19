@@ -198,18 +198,9 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
       />
 
       {/* Main hero content */}
-      <div className="relative z-10 flex-grow flex flex-col items-center justify-center pt-20 pb-8 sm:pt-22 sm:pb-10 md:pt-24 md:pb-12 w-full max-w-screen-xl mx-auto px-4 md:px-8">
+      <div className="relative z-10 flex-grow flex flex-col items-center justify-center pt-16 pb-4 sm:pt-18 sm:pb-6 md:pt-16 md:pb-6 w-full max-w-screen-xl mx-auto px-4 md:px-8">
         <div className="max-w-5xl lg:max-w-6xl xl:max-w-7xl text-center flex flex-col items-center w-full">
-          <div className="liquid-glass-strong border border-white/15 shadow-sm rounded-full px-4 py-1.5 mb-4 sm:mb-5 flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-            </span>
-            <span className="text-xs font-body font-medium text-white/90 tracking-wide">
-              Open to Opportunities · Internships &amp; Entry-Level Roles
-            </span>
-          </div>
-          <div className="relative mb-4 sm:mb-6 flex flex-col items-center justify-center w-full">
+          <div className="relative mb-3 sm:mb-4 flex flex-col items-center justify-center w-full">
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 lg:gap-14 relative w-full max-w-5xl mx-auto px-4">
               <h1
                 aria-label="Sahaya Savari F"

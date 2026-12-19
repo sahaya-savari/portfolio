@@ -1,3 +1,4 @@
+import { useLocation } from "@/lib/router-compat";
 import TechText from "./TechText";
 
 interface SectionTechTitleProps {
@@ -7,17 +8,20 @@ interface SectionTechTitleProps {
 }
 
 /**
- * Renders a semantic sr-only <h2> for SEO/a11y paired with interactive React Bits <TechText /> rows
- * aligned for section headers across mobile and desktop viewports.
+ * Renders a semantic sr-only <h1> on standalone routes or <h2> on the homepage for SEO/a11y,
+ * paired with interactive React Bits <TechText /> rows.
  */
 export default function SectionTechTitle({
   lines,
   align = "left",
   className = "mb-4",
 }: SectionTechTitleProps) {
+  const { pathname } = useLocation();
+  const HeadingTag = pathname === "/" ? "h2" : "h1";
+
   return (
     <div className={className}>
-      <h2 className="sr-only">{lines.join(" ")}</h2>
+      <HeadingTag className="sr-only">{lines.join(" ")}</HeadingTag>
       <div className="flex flex-col">
         {lines.map((line) => (
           <div key={line} className="w-full h-[46px] sm:h-[58px] md:h-[68px]">
