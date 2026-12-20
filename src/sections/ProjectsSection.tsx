@@ -321,13 +321,15 @@ const FeaturedCard = ({ p, onClick }: { p: Project; onClick: () => void }) => {
                 {p.title}
               </h3>
             </Link>
-            <p className="text-white/70 font-body font-light text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-xl">
+            <p className="text-white/70 font-body font-light text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-xl line-clamp-3">
               {p.desc}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 text-xs font-body border-l-2 border-white/20 pl-4 py-1.5 mt-auto">
               <div className="flex items-center gap-2">
                 <span className="text-white/60 uppercase tracking-wider text-[9px]">Stack:</span>
-                <span className="text-white/80">{p.stack.split(" · ").join(" • ")}</span>
+                <span className="text-white/80">
+                  {p.stack.split(" · ").slice(0, 4).join(" • ")}
+                </span>
               </div>
             </div>
           </div>
@@ -453,7 +455,7 @@ const GridCard = ({ p, onClick }: { p: Project; onClick: () => void }) => {
             {p.title}
           </h3>
         </Link>
-        <p className="text-white/70 font-body font-light text-sm leading-relaxed mb-5 flex-grow">
+        <p className="text-white/70 font-body font-light text-sm leading-relaxed mb-5 flex-grow line-clamp-2">
           {p.desc}
         </p>
 
@@ -461,7 +463,7 @@ const GridCard = ({ p, onClick }: { p: Project; onClick: () => void }) => {
         <div className="flex flex-col gap-1.5 mt-auto text-xs font-body border-l-2 border-white/20 pl-3 py-1">
           <div className="flex items-center gap-2">
             <span className="text-white/60 uppercase tracking-wider text-[9px]">Stack:</span>
-            <span className="text-white/80">{p.stack.split(" · ").join(" • ")}</span>
+            <span className="text-white/80">{p.stack.split(" · ").slice(0, 4).join(" • ")}</span>
           </div>
         </div>
       </div>

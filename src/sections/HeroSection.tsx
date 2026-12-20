@@ -290,11 +290,9 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
           </div>
 
           {/* LCP Text: High contrast with subtle shadow for crisp readability over flowers */}
-          <p className="text-white/95 font-body font-normal text-sm sm:text-base md:text-lg max-w-2xl mb-6 sm:mb-8 leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">
-            M.Sc. Artificial Intelligence student building and shipping web and cross-platform
-            applications with Python, React, TypeScript, and Next.js. Deployed practical tools
-            including Daily Spark, SLI Vault, PrepMind AI, and the VibeCraft campus apps. Open to
-            internships, graduate opportunities, and entry-level positions.
+          <p className="text-white/90 font-body font-normal text-sm sm:text-base md:text-lg max-w-xl mb-6 leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">
+            M.Sc. AI student building RAG systems, full-stack web apps, and offline-first tools.
+            Open to internships and entry-level roles in AI/ML and Software Engineering.
           </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-3 sm:gap-4">
@@ -316,7 +314,7 @@ const HeroSection = memo(({ setShowResume }: HeroSectionProps) => {
 
           {/* Recruiter Quick View Card */}
           <div
-            className="relative overflow-hidden mt-12 w-full max-w-4xl rounded-3xl border border-white/[0.08] bg-[#0a0a0e]/90 md:bg-[#0a0a0e]/65 md:backdrop-blur-xl transition-all duration-700"
+            className="relative overflow-hidden mt-8 w-full max-w-4xl rounded-3xl border border-white/[0.08] bg-[#0b0b10]/95 transition-all duration-700"
             style={{
               boxShadow: "0 0 0 1px rgba(255,255,255,0.02), 0 20px 50px rgba(0,0,0,0.4)",
             }}
