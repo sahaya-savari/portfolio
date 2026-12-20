@@ -424,7 +424,7 @@ const ContactSection = memo(
             <div className="lg:col-span-7">
               <form
                 onSubmit={handleFormSubmit}
-                className="relative overflow-hidden liquid-glass-strong rounded-3xl border border-white/15 p-6 sm:p-8 shadow-2xl backdrop-blur-2xl text-left space-y-5"
+                className="relative overflow-hidden liquid-glass-strong rounded-3xl border border-white/15 p-6 sm:p-8 shadow-2xl bg-[#0b0b10]/95 text-left space-y-5"
               >
                 <BorderBeam
                   size={160}

@@ -83,7 +83,7 @@ const AboutSection = memo(({ setShowResume }: AboutSectionProps) => {
             </div>
           </div>
 
-          <div className="md:col-span-2 liquid-glass-strong rounded-3xl p-8 backdrop-blur-2xl cursor-target">
+          <div className="md:col-span-2 liquid-glass-strong rounded-3xl p-8 bg-[#0b0b10]/95 cursor-target">
             <h3 className="font-heading font-bold text-3xl text-white mb-6">Why Work With Me</h3>
             <div className="grid md:grid-cols-2 gap-8">
               <ul className="space-y-4 text-sm text-white/70 font-body font-light">

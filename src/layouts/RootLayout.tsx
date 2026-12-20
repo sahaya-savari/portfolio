@@ -14,12 +14,10 @@ import {
 } from "lucide-react";
 import { Outlet, useNavigate, useLocation, Link } from "@/lib/router-compat";
 
-import ClickSpark from "../components/ClickSpark";
 import ErrorBoundary from "../components/ErrorBoundary";
 import AstralPreloader from "../components/AstralPreloader";
 import { lockScroll, unlockScroll, forceUnlockScroll } from "../utils/scrollLock";
 import { scrollToSection, revealLazySections, initLazyPreload } from "../utils/navigation";
-const SiteCursor = lazy(() => import("../components/reactbits/SiteCursor"));
 
 // Lazy load heavy global modals
 const ResumeViewer = lazy(() => import("../components/ResumeViewer"));
@@ -31,7 +29,6 @@ export default function RootLayout() {
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [enableSiteCursor, setEnableSiteCursor] = useState(false);
 
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
@@ -113,20 +110,6 @@ export default function RootLayout() {
   // Preload remaining lazy sections when browser is idle to ensure instant, stable navigation
   useEffect(() => {
     initLazyPreload();
-  }, []);
-
-  // Performance: Only load the crosshair cursor after the user moves a mouse on desktop
-  useEffect(() => {
-    const query = window.matchMedia("(pointer: fine) and (hover: hover)");
-    if (!query.matches) return;
-
-    const handleFirstPointerMove = () => {
-      setEnableSiteCursor(true);
-      window.removeEventListener("mousemove", handleFirstPointerMove);
-    };
-
-    window.addEventListener("mousemove", handleFirstPointerMove, { once: true, passive: true });
-    return () => window.removeEventListener("mousemove", handleFirstPointerMove);
   }, []);
 
   // Fallback for browsers without CSS animation-timeline: scroll() support (e.g., older Safari)
@@ -296,12 +279,7 @@ export default function RootLayout() {
   }, [location.pathname, appBase]);
 
   return (
-    <ClickSpark sparkColor="#FFFFFF" sparkSize={8} sparkRadius={14} sparkCount={8} duration={350}>
-      {enableSiteCursor && (
-        <Suspense fallback={null}>
-          <SiteCursor />
-        </Suspense>
-      )}
+    <>
       <div className="bg-transparent min-h-screen text-white selection:bg-white selection:text-black overflow-x-hidden">
         {/* Hardware-accelerated Scroll Progress Indicator (Zero JS overhead on modern browsers) */}
         <div ref={scrollProgressRef} className="scroll-progress-bar" aria-hidden="true" />
@@ -325,14 +303,14 @@ export default function RootLayout() {
                 <Link
                   to="/"
                   onClick={handleHomeClick}
-                  className="w-10 h-10 bg-black/90 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/20 shadow-xl"
+                  className="w-10 h-10 bg-black/90 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/20 shadow-xl"
                   aria-label="SF - SAHAYA SAVARI F Home"
                 >
                   <span className="font-heading text-lg font-bold" aria-hidden="true">
                     SF
                   </span>
                 </Link>
-                <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/90 backdrop-blur-xl border border-white/15 shadow-xl">
+                <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/90 backdrop-blur-sm border border-white/15 shadow-xl">
                   <span
                     className="w-2 h-2 rounded-full bg-green-400 animate-pulse"
                     aria-hidden="true"
@@ -343,7 +321,7 @@ export default function RootLayout() {
                 </div>
                 <button
                   onClick={() => setShowCommandPalette(true)}
-                  className="font-body text-[11px] font-medium text-white/70 hidden 2xl:flex items-center gap-2.5 ml-2 px-3.5 py-2 rounded-full border border-white/15 bg-black/90 backdrop-blur-xl hover:bg-white/[0.1] hover:text-white hover:border-white/25 transition-all duration-300 shadow-xl cursor-pointer group"
+                  className="font-body text-[11px] font-medium text-white/70 hidden 2xl:flex items-center gap-2.5 ml-2 px-3.5 py-2 rounded-full border border-white/15 bg-black/90 backdrop-blur-sm hover:bg-white/[0.1] hover:text-white hover:border-white/25 transition-all duration-300 shadow-xl cursor-pointer group"
                 >
                   <Search
                     size={12}
@@ -355,7 +333,7 @@ export default function RootLayout() {
                   </kbd>
                 </button>
               </div>
-              <div className="hidden md:flex bg-black/90 backdrop-blur-xl border border-white/20 px-4 lg:px-6 py-2 rounded-full items-center gap-3.5 lg:gap-5 xl:gap-6 shadow-2xl shrink-0">
+              <div className="hidden md:flex bg-black/90 backdrop-blur-sm border border-white/20 px-4 lg:px-6 py-2 rounded-full items-center gap-3.5 lg:gap-5 xl:gap-6 shadow-2xl shrink-0">
                 <Link
                   to="/"
                   onClick={(e) => handleNavClick(e, "about")}
@@ -402,7 +380,7 @@ export default function RootLayout() {
                 <a
                   href={`${appBase}sahaya_savari_resume.pdf`}
                   download="sahaya_savari_resume.pdf"
-                  className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/20 bg-black/90 backdrop-blur-xl hover:bg-white/15 text-white/90 hover:text-white text-xs font-body font-medium transition-all shadow-xl shrink-0"
+                  className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/20 bg-black/90 backdrop-blur-sm hover:bg-white/15 text-white/90 hover:text-white text-xs font-body font-medium transition-all shadow-xl shrink-0"
                   aria-label="Download CV (Resume PDF)"
                 >
                   <Download size={13} />
@@ -448,7 +426,7 @@ export default function RootLayout() {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="fixed inset-0 z-[115] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center overflow-y-auto px-6 py-16 transition-opacity duration-200"
+            className="fixed inset-0 z-[115] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center overflow-y-auto px-6 py-16 transition-opacity duration-200"
             style={{
               paddingTop: "max(5rem, calc(env(safe-area-inset-top, 0px) + 4rem))",
               paddingBottom: "max(2rem, calc(env(safe-area-inset-bottom, 0px) + 2rem))",
@@ -560,7 +538,7 @@ export default function RootLayout() {
         {/* Floating Social Sidebar (Desktop - Reference Image 3) */}
         <aside
           aria-label="Social and engineering channels"
-          className="fixed left-4 xl:left-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-3 liquid-glass px-2.5 py-4 rounded-full border border-white/15 shadow-2xl backdrop-blur-xl transition-all"
+          className="fixed left-4 xl:left-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-3 liquid-glass px-2.5 py-4 rounded-full border border-white/15 shadow-2xl backdrop-blur-sm transition-all"
         >
           <a
             href="https://github.com/sahaya-savari"
@@ -673,6 +651,6 @@ export default function RootLayout() {
           </Suspense>
         </ErrorBoundary>
       )}
-    </ClickSpark>
+    </>
   );
 }

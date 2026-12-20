@@ -72,7 +72,7 @@ export default function DevDashboard() {
       </div>
 
       {/* Research & Topic Exploration */}
-      <div className="p-5 md:p-8 rounded-2xl md:rounded-3xl border border-white/5 bg-white/[0.01] backdrop-blur-2xl">
+      <div className="p-5 md:p-8 rounded-2xl md:rounded-3xl border border-white/5 bg-[#0b0b10]/90">
         <div className="mb-8 border-b border-white/5 pb-4">
           <h3 className="font-heading font-bold text-2xl text-white">Research & Learning Focus</h3>
           <p className="text-white/70 font-body font-light text-xs mt-1">

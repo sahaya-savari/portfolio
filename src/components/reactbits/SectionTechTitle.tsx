@@ -1,5 +1,4 @@
 import { useLocation } from "@/lib/router-compat";
-import TechText from "./TechText";
 
 interface SectionTechTitleProps {
   lines: string[];
@@ -8,8 +7,9 @@ interface SectionTechTitleProps {
 }
 
 /**
- * Renders a semantic sr-only <h1> on standalone routes or <h2> on the homepage for SEO/a11y,
- * paired with interactive React Bits <TechText /> rows.
+ * Renders a semantic, visible <h1> on standalone routes or <h2> on the homepage.
+ * Replaces the heavy per-line canvas TechText renderer to eliminate scroll/CPU lag
+ * while preserving the exact typography, sizing, and alignment.
  */
 export default function SectionTechTitle({
   lines,
@@ -18,33 +18,19 @@ export default function SectionTechTitle({
 }: SectionTechTitleProps) {
   const { pathname } = useLocation();
   const HeadingTag = pathname === "/" ? "h2" : "h1";
+  const alignClass = align === "center" ? "text-center" : "text-left";
 
   return (
     <div className={className}>
-      <HeadingTag className="sr-only">{lines.join(" ")}</HeadingTag>
-      <div className="flex flex-col">
-        {lines.map((line) => (
-          <div key={line} className="w-full h-[46px] sm:h-[58px] md:h-[68px]">
-            <TechText
-              text={line}
-              align={align}
-              fontWeight={700}
-              fontSize={58}
-              letterSpacing={-0.03}
-              color="#ffffff"
-              accentColor="#a5b4fc"
-              reveal="letter"
-              dashLength={4}
-              dashGap={2}
-              specks={12}
-              intro="none"
-              clickKick
-              guides={false}
-              sweep={false}
-            />
-          </div>
+      <HeadingTag
+        className={`font-heading font-bold tracking-[-0.03em] text-white leading-[1.08] text-[clamp(2rem,5vw,3.5rem)] ${alignClass}`}
+      >
+        {lines.map((line, i) => (
+          <span key={line} className={i > 0 ? "block" : "block"}>
+            {line}
+          </span>
         ))}
-      </div>
+      </HeadingTag>
     </div>
   );
 }
