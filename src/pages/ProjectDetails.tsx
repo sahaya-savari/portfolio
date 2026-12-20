@@ -2,6 +2,7 @@ import { useEffect, useMemo, lazy, Suspense } from "react";
 import { useParams, Link } from "@/lib/router-compat";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import SEOHead from "../components/SEOHead";
+import ProjectArchitectureDiagram from "../components/ProjectArchitectureDiagram";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { SITE_URL, createBreadcrumbSchema } from "../seo";
 import NotFound from "./NotFound";
@@ -165,6 +166,7 @@ export default function ProjectDetails() {
             <p className="text-base font-body leading-relaxed text-white/80">
               {project.architecture}
             </p>
+            <ProjectArchitectureDiagram projectId={project.id} />
           </section>
 
           <section>
